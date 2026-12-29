@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" style="background:#ffffff;font-family:'Segoe UI',Arial,sans-serif;">
+  <title>Off-Axis Asymmetric Frustum and Screen-Plane Parallax Geometry</title>
+  <defs>
+    <marker id="arr-blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-far" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4338ca"/>
+    </marker>
+    <marker id="arr-near" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" fill="#ffffff"/>
+  <text x="480" y="24" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">Off-Axis Asymmetric Viewing Frustum and Screen-Plane Parallax (Schematic — Not to Scale)</text>
+
+  <!-- Panel A: Top-Down XZ Asymmetric Frustum -->
+  <rect x="14" y="38" width="458" height="378" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="243" y="59" font-size="13" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(a) Top-Down (XZ) Asymmetric Frustum (Zero Toe-In)</text>
+
+  <!-- Frustum fill -->
+  <polygon points="305,342 40,125 250,125" fill="#dbeafe" fill-opacity="0.55" stroke="none"/>
+  <!-- Far plane at y=125 -->
+  <line x1="30" y1="125" x2="452" y2="125" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="260" y="117" font-size="11" fill="#475569">Far plane (z_W = e_z - f, f = 8000 mm)</text>
+
+  <!-- Frustum rays -->
+  <line x1="305" y1="342" x2="40" y2="125" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="305" y1="342" x2="250" y2="125" stroke="#2563eb" stroke-width="1.8"/>
+
+  <!-- Screen Plane y=224 -->
+  <line x1="34" y1="224" x2="452" y2="224" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="160" y1="224" x2="275" y2="224" stroke="#0f172a" stroke-width="5"/>
+  <circle cx="217.5" cy="224" r="3.2" fill="#38bdf8"/>
+  <text x="217.5" y="213" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">W (0,0,0)</text>
+  <text x="154" y="241" font-size="11" fill="#0f172a" text-anchor="end">-w/2</text>
+  <text x="289" y="241" font-size="11" fill="#0f172a">+w/2</text>
+
+  <!-- Near Plane at y=290: xL_n = 305 - 145*(52/118) = 241, xR_n = 305 - 30*(52/118) = 292 -->
+  <line x1="196" y1="290" x2="365" y2="290" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <line x1="241" y1="290" x2="292" y2="290" stroke="#dc2626" stroke-width="3.2"/>
+  <text x="190" y="294" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="end">Near (n=10 mm)</text>
+  <text x="241" y="306" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">l</text>
+  <text x="292" y="306" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">r</text>
+
+  <!-- Optical / View Axis perpendicular to screen (parallel to W) -->
+  <line x1="305" y1="342" x2="305" y2="178" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-blk)"/>
+  <text x="312" y="190" font-size="11" font-weight="bold" fill="#0d9488">View axis // -z_W</text>
+
+  <!-- Eye point -->
+  <circle cx="305" cy="342" r="5" fill="#1e3a5f"/>
+  <text x="314" y="346" font-size="11.5" font-weight="bold" fill="#1e3a5f">E = (e_x, e_y, e_z)</text>
+
+  <!-- Similar triangles formula box -->
+  <rect x="24" y="366" width="438" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="243" y="383" font-size="11" font-weight="bold" fill="#1e3a5f" text-anchor="middle">l = n(-w/2 - e_x)/e_z,   r = n(w/2 - e_x)/e_z</text>
+  <text x="243" y="398" font-size="10.2" fill="#475569" text-anchor="middle">Asymmetric bounds (|l| != |r|) keep screen corners fixed at NDC (+/-1, +/-1)</text>
+
+  <!-- Panel B: Screen-Plane Displacement vs Depth -->
+  <rect x="484" y="38" width="462" height="378" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="715" y="59" font-size="13" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(b) Screen-Plane Parallax vs. Depth (z_W = 0 Reference)</text>
+
+  <!-- Screen Plane at y=236 -->
+  <line x1="504" y1="236" x2="932" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="572" y1="236" x2="862" y2="236" stroke="#0f172a" stroke-width="5"/>
+  <text x="564" y="240" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="end">z_W = 0</text>
+  <text x="870" y="240" font-size="11" fill="#475569">Bezel</text>
+
+  <!-- Two Eye Positions: E1=(705, 344) centered, E2=(810, 344) shifted right (+Delta e_x) -->
+  <circle cx="705" cy="344" r="5" fill="#2563eb"/>
+  <text x="705" y="361" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">E1 (center)</text>
+  <circle cx="810" cy="344" r="5" fill="#d97706"/>
+  <text x="810" y="361" font-size="11" font-weight="bold" fill="#d97706" text-anchor="middle">E2 (+Delta e_x)</text>
+  <line x1="714" y1="344" x2="801" y2="344" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-blk)"/>
+
+  <!-- Virtual Objects: -->
+  <!-- Far (-2000 mm) at (695, 92): -->
+  <!-- E1(705,344)->(695,92): t=108/252=0.4286 => x_s1 = 700.7 -->
+  <!-- E2(810,344)->(695,92): t=108/252=0.4286 => x_s2 = 760.7 => Delta = +60.0 px! -->
+  <rect x="687" y="84" width="16" height="16" rx="2" fill="#818cf8" stroke="#4338ca" stroke-width="1.3"/>
+  <text x="680" y="96" font-size="11" font-weight="bold" fill="#3730a3" text-anchor="end">Far (-2000 mm)</text>
+  <line x1="705" y1="344" x2="695" y2="92" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <line x1="810" y1="344" x2="695" y2="92" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <circle cx="700.7" cy="236" r="3" fill="#2563eb"/>
+  <circle cx="760.7" cy="236" r="3" fill="#d97706"/>
+  <!-- Far screen shift callout above screen line -->
+  <line x1="701" y1="224" x2="760" y2="224" stroke="#4338ca" stroke-width="1.8" marker-end="url(#arr-far)"/>
+  <text x="748" y="216" font-size="10.2" font-weight="bold" fill="#3730a3" text-anchor="middle">Delta x_s (far, large)</text>
+
+  <!-- Near (-100 mm) at (632, 204): -->
+  <!-- E1(705,344)->(632,204): t=108/140=0.7714 => x_s1 = 648.7 -->
+  <!-- E2(810,344)->(632,204): t=108/140=0.7714 => x_s2 = 672.7 => Delta = +24.0 px! -->
+  <rect x="624" y="196" width="16" height="16" rx="2" fill="#fb923c" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="617" y="208" font-size="11" font-weight="bold" fill="#9a3412" text-anchor="end">Near (-100 mm)</text>
+  <line x1="705" y1="344" x2="632" y2="204" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="810" y1="344" x2="632" y2="204" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="648.7" cy="236" r="3" fill="#2563eb"/>
+  <circle cx="672.7" cy="236" r="3" fill="#d97706"/>
+  <!-- Near screen shift callout -->
+  <line x1="649" y1="224" x2="672" y2="224" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arr-near)"/>
+  <text x="646" y="253" font-size="10.2" font-weight="bold" fill="#9a3412" text-anchor="middle">Delta x_s (near, small)</text>
+
+  <!-- Foreground (+100 mm) at (788, 286): -->
+  <!-- E1(705,344)->(788,286): dx=+83, dy=-58 => at y=236 (dy=-108): t=108/58=1.862 => x_s1 = 705 + 154.5 = 859.5 -->
+  <!-- E2(810,344)->(788,286): dx=-22, dy=-58 => at y=236 (dy=-108): t=1.862 => x_s2 = 810 - 41.0 = 769.0 (shifts LEFT!) -->
+  <rect x="780" y="278" width="16" height="16" rx="2" fill="#4ade80" stroke="#15803d" stroke-width="1.4"/>
+  <text x="804" y="290" font-size="11" font-weight="bold" fill="#15803d">FG (+100 mm)</text>
+  <line x1="705" y1="344" x2="859.5" y2="236" stroke="#2563eb" stroke-width="1.4"/>
+  <line x1="810" y1="344" x2="769.0" y2="236" stroke="#d97706" stroke-width="1.4"/>
+  <circle cx="859.5" cy="236" r="3" fill="#2563eb"/>
+  <circle cx="769.0" cy="236" r="3" fill="#d97706"/>
+  <!-- FG reversed shift callout -->
+  <line x1="859" y1="224" x2="771" y2="224" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr-fg)"/>
+  <text x="844" y="253" font-size="10.2" font-weight="bold" fill="#15803d" text-anchor="middle">Delta x_s (FG, reversed)</text>
+
+  <!-- Bottom Equation / Summary Box -->
+  <rect x="496" y="366" width="438" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="715" y="383" font-size="10.8" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Screen-plane shift: Delta x_s = [d/(e_z+d)] Delta e_x   (far &gt; near behind screen)</text>
+  <text x="715" y="398" font-size="10.2" fill="#475569" text-anchor="middle">z_W = 0 fixed; z_W &gt; 0 reversed (can extend beyond bezel); angular parallax larger for near</text>
+</svg>

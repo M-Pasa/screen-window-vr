@@ -1,0 +1,6 @@
+video,mode,event,real_frame,preview_frame,real_pts_s,preview_pts_s,gap_frames,latency_ms
+footage4_30fps.mp4,droidcam_usb_preview,1,50,56,1.786867,1.986789,6,199.922
+footage4_30fps.mp4,droidcam_usb_preview,2,177,184,6.018511,6.251744,7,233.233
+footage4_30fps.mp4,droidcam_usb_preview,3,303,309,10.216822,10.416744,6,199.922
+footage4_30fps.mp4,droidcam_usb_preview,4,428,434,14.381822,14.581744,6,199.922
+footage4_30fps.mp4,droidcam_usb_preview,5,546,553,18.313589,18.546822,7,233.233

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screen as a Window to a Virtual World — CSE462 Final Report</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11.5mm 14mm 12mm 14mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+    font-size: 8.8pt;
+    line-height: 1.27;
+    color: #111827;
+    text-align: justify;
+    hyphens: auto;
+  }
+  header.paper-head {
+    border-bottom: 1.5pt solid #1e3a5f;
+    padding-bottom: 6.5pt;
+    margin-bottom: 8pt;
+    text-align: left;
+  }
+  .course-tag {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1e3a5f;
+    margin-bottom: 2.5pt;
+  }
+  h1.title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16.8pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4pt 0;
+    line-height: 1.15;
+  }
+  .meta-line {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.3pt;
+    color: #334155;
+    margin: 0;
+  }
+  .abstract {
+    background: #f8fafc;
+    border-left: 2.5pt solid #1e3a5f;
+    padding: 5.5pt 8.5pt;
+    margin-bottom: 8pt;
+    font-size: 8.6pt;
+    line-height: 1.28;
+  }
+  .abstract strong {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e3a5f;
+  }
+  h2 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 1.8pt;
+    margin: 8pt 0 4pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 6.5pt 0 3pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 4pt 0; }
+  ul, ol { margin: 2pt 0 4.5pt 15pt; padding: 0; }
+  li { margin-bottom: 1.5pt; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    padding: 0.5pt 2pt;
+    border-radius: 2pt;
+  }
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4pt 0 5pt 0;
+    break-inside: avoid;
+  }
+  .eq-body {
+    flex: 1;
+    text-align: center;
+    font-family: "Cambria Math", Cambria, serif;
+    font-size: 9.2pt;
+  }
+  .eq-num {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.3pt;
+    color: #475569;
+    min-width: 24pt;
+    text-align: right;
+  }
+  math { font-family: "Cambria Math", Cambria, serif; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5pt 0 7pt 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.24;
+    break-inside: avoid;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 2.5pt;
+  }
+  th, td {
+    padding: 1.7pt 4pt;
+    border-bottom: 0.5pt solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    border-top: 1.1pt solid #1e3a5f;
+    border-bottom: 0.9pt solid #1e3a5f;
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  tr:last-child td { border-bottom: 1.1pt solid #1e3a5f; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure {
+    margin: 4pt 0 5pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  figcaption {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.9pt;
+    color: #334155;
+    text-align: left;
+    margin-top: 3pt;
+    line-height: 1.24;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5pt;
+    margin: 3pt 0;
+  }
+  .grid-cell {
+    border: 0.6pt solid #cbd5e1;
+    border-radius: 3pt;
+    padding: 2.5pt;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .grid-cell img { width: 100%; height: auto; border-radius: 2pt; }
+  .grid-label {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #1e3a5f;
+    font-weight: 600;
+    margin-top: 2pt;
+  }
+  .refs {
+    font-size: 7.9pt;
+    line-height: 1.24;
+    padding-left: 15pt;
+    margin-top: 3pt;
+  }
+  .refs li { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+
+<header class="paper-head">
+  <div class="course-tag">CSE462 — Augmented Reality · Term Project Final Report (Fall 2026)</div>
+  <h1 class="title">Screen as a Window to a Virtual World</h1>
+  <p class="meta-line">
+    <strong>Muhammed Paşa</strong> · Instructor: Doç. Dr. Yakup Genç · <a href="https://github.com/M-Pasa/screen-window-vr">GitHub</a> · <a href="https://youtu.be/bACke4-U2dw">Video demonstration</a>
+  </p>
+</header>
+
+<div class="abstract">
+  <strong>Abstract—</strong>We present a real-time video see-through augmented reality system that transforms a calibrated physical display into a geometrically consistent optical portal onto 3D virtual scenes. A USB-tethered Galaxy S25 camera (1920&times;1080) tracks eight ArUco fiducials around or inside the active display via half-scale detection with full-resolution subpixel refinement, Infinitesimal Plane-Based Pose Estimation (IPPE) with iterative refinement, outlier exclusion, and speed-adaptive continuity gating. The recovered camera optical center drives a custom asymmetric off-axis projection matrix (near 10&thinsp;mm, far 8000&thinsp;mm) after decoupled 3D One Euro stabilization, while unfiltered screen corners drive a single-pass GPU homography composite. Beyond the mandatory calibration tunnel, the system provides two animated original worlds (Clock Tower and Istanbul), a full-camera foreground pass for beyond-bezel virtual geometry, chroma-key hand occlusion using green-on-green ArUco markers, and an experimental markerless edge tracker. Offline evaluation yields 0.61&thinsp;px calibration RMS and 2.67&thinsp;px median screen-corner error. In the final nine-run standalone Green ArUco evaluation (1920&times;1080), all three virtual worlds exceeded 42 valid changed-content FPS in both stationary (43.50–48.04&thinsp;FPS) and moving (42.11–47.13&thinsp;FPS) baseline runs, with 88 of 89 complete 5&thinsp;s windows &ge;30&thinsp;FPS.
+</div>
+
+<h2>1. Introduction and Objectives</h2>
+<p>
+  Fish-tank virtual reality couples a viewer's tracked viewpoint to an off-axis perspective projection through a stationary display plane, reproducing two physical depth cues absent from standard symmetric cameras: <em>motion parallax</em> and <em>look-around occlusion</em> (lateral head motion reveals surfaces hidden behind nearer geometry) [1]. Under a translating camera with fixed orientation, nearer virtual objects undergo larger apparent angular changes under comparable viewing conditions; conversely, when rays are projected onto the stationary physical window plane, points on the screen remain fixed, deeper behind-screen objects shift farther in the direction of eye motion, and foreground objects in front of the screen shift oppositely. In our video see-through formulation, a handheld camera acts as the moving eye, and the rendered virtual view is composited into the live camera video inside the tracked screen quadrilateral while keeping the surrounding bezel and room intact.
+</p>
+<p>
+  The project targets six core engineering objectives at &ge;30 changed-content frames per second (FPS): (1) ChArUco intrinsic and distortion calibration; (2) millimetre-accurate physical window modeling in a unified coordinate system; (3) robust frame-by-frame pose estimation recovering the camera center; (4) mathematically exact off-axis projection; (5) single-pass GPU homography compositing with clean camera-only fallback on tracking loss; and (6) quantitative evaluation of alignment, jitter, throughput, and end-to-end latency.
+</p>
+<p>
+  Beyond the baseline calibration tunnel, we implemented four extensions: (i) two switchable animated worlds (<em>Clock Tower</em> and <em>Istanbul</em>) sharing a unified clock with pause-in-place parallax inspection; (ii) a dual-camera foreground pass (<code>FullCameraProjection</code>) allowing virtual objects at <math><msub><mi>z</mi><mi>W</mi></msub><mo>&gt;</mo><mn>0</mn></math> to extend across the physical bezel; (iii) green-screen hand occlusion using dark-green-on-green digital ArUco markers; and (iv) an experimental markerless green-screen edge tracker. We explicitly scope the system as a single-window video see-through pipeline: it does not implement direct-monitor true fish-tank mode, multi-window tracking, or arbitrary real-world depth sensing.
+</p>
+
+<h2>2. System Architecture</h2>
+<p>
+  The runtime hardware stack comprises a Samsung Galaxy S25 rear camera streamed via Camo Studio over USB at <code>1920&times;1080</code> (60&thinsp;FPS streaming preset, locked manual focus), a Windows&thinsp;x64 host running Unity&thinsp;<code>6000.7.0f1</code> (Universal Render Pipeline) with OpenCvSharp4&thinsp;<code>4.14.0</code>, and Python&thinsp;<code>3.14</code> (<code>opencv-contrib-python</code>, <code>numpy</code>) for offline calibration, DPI-aware pattern presentation, and log analysis. In the portable dual-display setup, Windows Extend mode assigns Display&thinsp;1 (calibrated laptop panel <code>BOE0CFD</code>, <code>346&times;195&thinsp;mm</code>) to the tracking pattern and Display&thinsp;2 to the composited Unity output.
+</p>
+<figure>
+  <img src="figures/fig1_system_pipeline.svg" alt="End-to-end video see-through AR pipeline" style="width:94%;">
+  <figcaption><strong>Figure 1:</strong> End-to-end per-frame runtime pipeline. Raw screen corners bypass the One Euro eye filter so smoothing never detaches the composited portal from the physical bezel; inside a keyed aperture, the shader produces a fixed back-to-front depth order (virtual background &rarr; real non-green hand &rarr; virtual foreground).</figcaption>
+</figure>
+<p>
+  As illustrated in Figure&nbsp;1, each fresh <code>WebCamTexture</code> update is normalized to top-down RGBA layout, hashed via a 64-bit FNV-1a signature sampled on a 32&times;32 RGB grid to detect content changes between consecutive updates, and passed to the active tracker. Crucially, the pipeline separates <em>camera viewpoint estimation</em> (<math><msub><mi>E</mi><mi>W</mi></msub></math>) from <em>physical screen registration</em> (image-space corners <math><msub><mi>q</mi><mn>0</mn></msub><mo>…</mo><msub><mi>q</mi><mn>3</mn></msub></math>). Filtering <math><msub><mi>E</mi><mi>W</mi></msub></math> stabilizes virtual parallax without introducing lag between the rendered portal and the physical monitor bezel in the live video, because the GPU homography warps the virtual texture using the unfiltered, same-frame projected corners.
+</p>
+
+<h2>3. Camera Calibration and Physical Window Model</h2>
+<h3>3.1 ChArUco Intrinsic Calibration</h3>
+<p>
+  Intrinsic calibration was performed with <code>calibrate_camera.py</code> using an A4-printed 7&times;10 ChArUco board (<code>25.0&thinsp;mm</code> squares, <code>18.75&thinsp;mm</code> <code>DICT_4X4_50</code> markers), physically verified against a 100&thinsp;mm scale bar with a ruler. Using Zhang's planar calibration model [2] via OpenCV's <code>calibrateCamera</code> with outlier pruning (&gt;0.8&thinsp;px per-view RMS), we saved two <code>1920&times;1080</code> Camo profiles with manual focus locked: <code>camera_main.json</code> (22 retained views, <code>0.61046&thinsp;px</code> RMS) and <code>camera_retry.json</code> (15 retained views, <code>0.52888&thinsp;px</code> RMS). The measured intrinsic matrix and 5-parameter Brown–Conrady distortion vector for the active <code>camera_main.json</code> profile are:
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <mi>K</mi><mo>=</mo>
+      <mo>[</mo>
+      <mtable>
+        <mtr><mtd><mn>2363.86</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>974.83</mn></mtd></mtr>
+        <mtr><mtd><mn>0</mn></mtd><mtd><mn>2364.30</mn></mtd><mtd><mn>667.00</mn></mtd></mtr>
+        <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr>
+      </mtable>
+      <mo>]</mo>
+      <mo>,</mo><mspace width="1em"/>
+      <mi mathvariant="bold">d</mi><mo>=</mo>
+      <msup>
+        <mrow><mo>[</mo><mn>0.2893</mn><mo>,</mo><mspace width="0.25em"/><mo>-</mo><mn>1.4496</mn><mo>,</mo><mspace width="0.25em"/><mn>0.0298</mn><mo>,</mo><mspace width="0.25em"/><mn>0.0033</mn><mo>,</mo><mspace width="0.25em"/><mn>4.1892</mn><mo>]</mo></mrow>
+        <mo>⊤</mo>
+      </msup>
+    </math>
+  </div>
+  <div class="eq-num">(1)</div>
+</div>
+<p>
+  Although both calibrations slightly exceed the 0.5&thinsp;px target (and <code>camera_retry</code> lowered RMS to 0.53&thinsp;px with <math><msub><mi>c</mi><mi>y</mi></msub><mo>=</mo><mn>593.09</mn></math>), independent physical corner evaluation across 16 valid viewpoints (Section&nbsp;7.1) showed <code>camera_main</code> achieved lower screen-corner alignment error (2.67&thinsp;px vs. 3.20&thinsp;px median), so <code>camera_main.json</code> was retained as the runtime profile.
+</p>
+
+<h3>3.2 Coordinate Frames and Display Profiles</h3>
+<p>
+  All geometry uses millimetres across four consistent coordinate frames (Figure&nbsp;2): Camera frame <strong>C</strong> (right-handed OpenCV convention: origin at optical center, <math><mo>+</mo><msub><mi>x</mi><mi>C</mi></msub></math> right, <math><mo>+</mo><msub><mi>y</mi><mi>C</mi></msub></math> down, <math><mo>+</mo><msub><mi>z</mi><mi>C</mi></msub></math> forward); Window frame <strong>W</strong> (right-handed: origin at active screen center, <math><mo>+</mo><msub><mi>x</mi><mi>W</mi></msub></math> right, <math><mo>+</mo><msub><mi>y</mi><mi>W</mi></msub></math> up, <math><mo>+</mo><msub><mi>z</mi><mi>W</mi></msub></math> toward viewer); Virtual world frame <strong>V = W</strong> (<math><msub><mi>z</mi><mi>W</mi></msub><mo>&lt;</mo><mn>0</mn></math> behind glass); and Unity scene frame <strong>U</strong> (left-handed, 1&thinsp;unit = 1&thinsp;mm), mapped at one explicit boundary <code>OffAxisProjection.ToUnity</code>:
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <msub><mi>P</mi><mi>U</mi></msub><mo>=</mo><mo>(</mo><msub><mi>x</mi><mi>W</mi></msub><mo>,</mo><mspace width="0.25em"/><msub><mi>y</mi><mi>W</mi></msub><mo>,</mo><mspace width="0.25em"/><mo>-</mo><msub><mi>z</mi><mi>W</mi></msub><mo>)</mo>
+    </math>
+  </div>
+  <div class="eq-num">(2)</div>
+</div>
+<p>
+  For a display of active width <math><mi>w</mi></math> and height <math><mi>h</mi></math>, the four screen corners in <strong>W</strong> ordered clockwise from top-left (TL, TR, BR, BL) are <math><mo>(</mo><mo>-</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>,</mo><mo>+</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>, <math><mo>(</mo><mo>+</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>,</mo><mo>+</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>, <math><mo>(</mo><mo>+</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>,</mo><mo>-</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>, and <math><mo>(</mo><mo>-</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>,</mo><mo>-</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>. We calibrated two physical displays: an external desktop monitor (<code>476&times;269&thinsp;mm</code>, eight <code>30&thinsp;mm</code> printed bezel markers at <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mo>+</mo><mn>4&thinsp;mm</mn></math>) and the portable laptop panel <code>BOE0CFD</code> (<code>346&times;195&thinsp;mm</code>, DPI-aware <code>1920&times;1080</code> viewer bypassing 125% OS scaling with eight coplanar <code>21.65&thinsp;mm</code> digital markers at <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></math>).
+</p>
+<figure>
+  <img src="figures/fig2_coordinate_frames.svg" alt="Coordinate frames and display profiles" style="width:94%;">
+  <figcaption><strong>Figure 2:</strong> (a) Window (<strong>W</strong>), OpenCV camera (<strong>C</strong>), and Unity (<strong>U</strong>) frame conventions (schematic, not to scale). (b) Physical external monitor and digital laptop display profiles validated by <code>Profiles.cs</code>.</figcaption>
+</figure>
+
+<p>In TL, TR, BR, BL order, the laptop corners in W (mm) are (−173, 97.5, 0), (173, 97.5, 0), (173, −97.5, 0), (−173, −97.5, 0). The external monitor uses the same signs with half-extents 238 and 134.5 mm.</p>
+<h2>4. Screen Tracking and Pose Estimation</h2>
+<h3>4.1 Half-Scale ArUco Detection and Subpixel Refinement</h3>
+<p>
+  Full-resolution 1080p <code>DICT_4X4_50</code> ArUco detection [3] initially consumed 15.11&thinsp;ms/frame, limiting composite throughput to 28.87&thinsp;FPS. In <code>WindowPoseTracker.Detect</code>, frames &ge;1280&times;720 are area-downsampled to half resolution (<code>960&times;540</code>) for marker detection; detected corner coordinates are rescaled back to 1080p and refined on the full-resolution grayscale image using <code>Cv2.CornerSubPix</code> (5&times;5 half-window, 15 iterations, 0.05&thinsp;px epsilon). This optimization reduced median detection time by 65% (to 5.28&thinsp;ms) while simultaneously lowering stationary raw 3D pose jitter from 0.648&thinsp;mm to 0.176&thinsp;mm.
+</p>
+
+<h3>4.2 PnP Pose Recovery, Planar Ambiguity, and Eye Derivation</h3>
+<p>
+  Known marker corners in <strong>W</strong> and raw distorted image corners are passed to OpenCV's <code>SolvePnP</code> using <code>IPPE</code> [4] for coplanar targets (<code>SQPNP</code> otherwise), followed by <code>Iterative</code> Levenberg–Marquardt refinement. To prevent planar pose flips at grazing angles, each frame evaluates both a fresh initialization and a solve seeded from the previous frame's <math><mo>(</mo><mi mathvariant="bold">r</mi><mo>,</mo><mi mathvariant="bold">t</mi><mo>)</mo></math> (plus a direct iterative fallback if both fail), favoring the tracked solution when residuals are within 0.3&thinsp;px. Converting Rodrigues vector <math><mi mathvariant="bold">r</mi></math> to rotation matrix <math><mi>R</mi><mo>∈</mo><mi>SO</mi><mo>(</mo><mn>3</mn><mo>)</mo></math>, points transform as <math><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mi>R</mi><msub><mi>X</mi><mi>W</mi></msub><mo>+</mo><mi>t</mi></math>. Setting <math><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></math> yields the camera optical center in <strong>W</strong>:
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <msub><mi>E</mi><mi>W</mi></msub><mo>=</mo><mo>-</mo><msup><mi>R</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mi>t</mi><mo>=</mo><mo>-</mo><msup><mi>R</mi><mo>⊤</mo></msup><mi>t</mi>
+    </math>
+  </div>
+  <div class="eq-num">(3)</div>
+</div>
+<p>
+  Physical validity requires <math><msub><mi>e</mi><mi>z</mi></msub><mo>&gt;</mo><mn>0</mn></math> and <math><msub><mi>z</mi><mi>C</mi></msub><mo>&gt;</mo><mn>0</mn></math> for all fitted markers and projected screen corners. Robustness gates enforce &ge;2 known markers, <math><mi>RMS</mi><mo>&le;</mo><mn>4.0&thinsp;px</mn></math>, max corner error <math><mo>&le;</mo><mn>10.0&thinsp;px</mn></math>, 1-marker outlier exclusion (&ge;4 markers) and conditional 2nd exclusion (&ge;6 markers within 0.1&thinsp;s), speed-adaptive continuity <math><mo>&#x2016;</mo><msub><mi>E</mi><mi>k</mi></msub><mo>-</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>-</mo><mn>1</mn></mrow></msub><mo>&#x2016;</mo><mo>&#x2264;</mo><mn>25</mn><mo>+</mo><mn>1000</mn><mspace width="0.15em"/><mi mathvariant="normal">&Delta;</mi><mi>t</mi><mtext>&thinsp;mm</mtext></math>, two-frame confirmation for &gt;85&thinsp;mm 2-marker jumps, and a 0.4&thinsp;s reacquisition reset.
+</p>
+
+<h3>4.3 Adaptive 3D One Euro Eye Filtering &amp; Markerless Tracker</h3>
+<p>
+  To suppress high-frequency PnP jitter during stationary viewing without sluggish lag during rapid camera motion, <code>EyeFilter.cs</code> applies a 3D One Euro filter [5] to <math><msub><mi>E</mi><mi>W</mi></msub></math> (with <math><msub><mi>f</mi><mrow><mi>c</mi><mo>,</mo><mi>min</mi></mrow></msub><mo>=</mo><mn>1.2&thinsp;Hz</mn></math>, <math><mi>&#x03B2;</mi><mo>=</mo><mn>0.008</mn></math>, <math><msub><mi>f</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>1.0&thinsp;Hz</mn></math>, and automatic reset after &ge;0.4&thinsp;s loss):
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>c</mi><mo>,</mo><mi>min</mi></mrow></msub><mo>+</mo><mi>&#x03B2;</mi><mo>&#x2016;</mo><msub><mover><mover><mi>E</mi><mo>&#x02D9;</mo></mover><mo>^</mo></mover><mi>k</mi></msub><msub><mo>&#x2016;</mo><mn>2</mn></msub><mo>,</mo><mspace width="1em"/>
+      <mi>&#x03B1;</mi><mo>(</mo><msub><mi>f</mi><mi>c</mi></msub><mo>,</mo><mi mathvariant="normal">&Delta;</mi><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>&#x03C0;</mi><msub><mi>f</mi><mi>c</mi></msub><mi mathvariant="normal">&Delta;</mi><mi>t</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1em"/>
+      <msub><mover><mi>E</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><mi>&#x03B1;</mi><msub><mi>E</mi><mi>k</mi></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>-</mo><mi>&#x03B1;</mi><mo>)</mo><msub><mover><mi>E</mi><mo>^</mo></mover><mrow><mi>k</mi><mo>-</mo><mn>1</mn></mrow></msub>
+    </math>
+  </div>
+  <div class="eq-num">(4)</div>
+</div>
+<p>
+  As an experimental alternative, <code>MarkerlessScreenTracker.cs</code> tracks a uniform green <code>(0, 255, 0)</code> display without fiducials via quarter-resolution HSV segmentation, morphological cleanup, convex-hull quad seeding, 48-station full-resolution outward-normal subpixel edge localization (rejecting warm skin tones), deterministic 2-point RANSAC, and orthogonal total-least-squares 4-line intersection feeding <code>IPPE</code>/<code>Iterative</code> PnP. Because it requires &ge;6 inliers on all four sides, losing any single edge drops tracking.
+</p>
+
+<h2>5. Off-Axis Projection and Compositing</h2>
+<h3>5.1 Asymmetric Frustum Derivation and Parallax Mechanics</h3>
+<p>
+  Let the tracked eye be <math><mi>E</mi><mo>=</mo><mo>(</mo><msub><mi>e</mi><mi>x</mi></msub><mo>,</mo><msub><mi>e</mi><mi>y</mi></msub><mo>,</mo><msub><mi>e</mi><mi>z</mi></msub><mo>)</mo></math> in <strong>W</strong> with <math><msub><mi>e</mi><mi>z</mi></msub><mo>&gt;</mo><mi>n</mi></math>, where <math><mi>n</mi><mo>=</mo><mn>10&thinsp;mm</mn></math> and <math><mi>f</mi><mo>=</mo><mn>8000&thinsp;mm</mn></math> are the near and far clipping distances. Unlike a conventional camera that rotates ("toes in") toward the scene, the virtual camera's axes remain strictly parallel to <strong>W</strong> (identity rotation in Unity, looking along <math><mo>-</mo><msub><mi>z</mi><mi>W</mi></msub></math>, i.e., <math><mo>+</mo><msub><mi>z</mi><mi>U</mi></msub></math>) so the image plane stays coplanar with the physical screen [6]. By similar triangles between the screen plane (<math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></math>, distance <math><msub><mi>e</mi><mi>z</mi></msub></math> from <math><mi>E</mi></math>) and the near plane (distance <math><mi>n</mi></math> from <math><mi>E</mi></math>), the asymmetric frustum bounds are:
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <mi>l</mi><mo>=</mo><mi>n</mi><mfrac><mrow><mo>-</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>x</mi></msub></mrow><msub><mi>e</mi><mi>z</mi></msub></mfrac><mo>,</mo><mspace width="0.8em"/>
+      <mi>r</mi><mo>=</mo><mi>n</mi><mfrac><mrow><mi>w</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>x</mi></msub></mrow><msub><mi>e</mi><mi>z</mi></msub></mfrac><mo>,</mo><mspace width="0.8em"/>
+      <mi>b</mi><mo>=</mo><mi>n</mi><mfrac><mrow><mo>-</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>y</mi></msub></mrow><msub><mi>e</mi><mi>z</mi></msub></mfrac><mo>,</mo><mspace width="0.8em"/>
+      <mi>t</mi><mo>=</mo><mi>n</mi><mfrac><mrow><mi>h</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>y</mi></msub></mrow><msub><mi>e</mi><mi>z</mi></msub></mfrac>
+    </math>
+  </div>
+  <div class="eq-num">(5)</div>
+</div>
+<p>
+  <code>OffAxisProjection.Build</code> constructs Unity's CPU projection matrix (which expects an OpenGL-style view space looking down <math><mo>-</mo><mi>Z</mi></math> and clip depth in <math><mo>[</mo><mo>-</mo><mn>1</mn><mo>,</mo><mo>+</mo><mn>1</mn><mo>]</mo></math>, automatically converted by Unity for the GPU backend):
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <msub><mi>P</mi><mtext>off</mtext></msub><mo>=</mo>
+      <mo>[</mo>
+      <mtable>
+        <mtr>
+          <mtd><mfrac><mrow><mn>2</mn><mi>n</mi></mrow><mrow><mi>r</mi><mo>-</mo><mi>l</mi></mrow></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mfrac><mrow><mi>r</mi><mo>+</mo><mi>l</mi></mrow><mrow><mi>r</mi><mo>-</mo><mi>l</mi></mrow></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mfrac><mrow><mn>2</mn><mi>n</mi></mrow><mrow><mi>t</mi><mo>-</mo><mi>b</mi></mrow></mfrac></mtd>
+          <mtd><mfrac><mrow><mi>t</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>t</mi><mo>-</mo><mi>b</mi></mrow></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mi>f</mi><mo>+</mo><mi>n</mi></mrow><mrow><mi>f</mi><mo>-</mo><mi>n</mi></mrow></mfrac></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mn>2</mn><mi>f</mi><mi>n</mi></mrow><mrow><mi>f</mi><mo>-</mo><mi>n</mi></mrow></mfrac></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mo>-</mo><mn>1</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+      </mtable>
+      <mo>]</mo>
+      <mo>=</mo>
+      <mo>[</mo>
+      <mtable>
+        <mtr>
+          <mtd><mfrac><mrow><mn>2</mn><msub><mi>e</mi><mi>z</mi></msub></mrow><mi>w</mi></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mn>2</mn><msub><mi>e</mi><mi>x</mi></msub></mrow><mi>w</mi></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mfrac><mrow><mn>2</mn><msub><mi>e</mi><mi>z</mi></msub></mrow><mi>h</mi></mfrac></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mn>2</mn><msub><mi>e</mi><mi>y</mi></msub></mrow><mi>h</mi></mfrac></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mi>f</mi><mo>+</mo><mi>n</mi></mrow><mrow><mi>f</mi><mo>-</mo><mi>n</mi></mrow></mfrac></mtd>
+          <mtd><mo>-</mo><mfrac><mrow><mn>2</mn><mi>f</mi><mi>n</mi></mrow><mrow><mi>f</mi><mo>-</mo><mi>n</mi></mrow></mfrac></mtd>
+        </mtr>
+        <mtr>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+          <mtd><mo>-</mo><mn>1</mn></mtd>
+          <mtd><mn>0</mn></mtd>
+        </mtr>
+      </mtable>
+      <mo>]</mo>
+    </math>
+  </div>
+  <div class="eq-num">(6)</div>
+</div>
+<p>
+  Substituting any screen corner <math><mo>(</mo><mo>&#x00B1;</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>,</mo><mo>&#x00B1;</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>,</mo><mn>0</mn><msub><mo>)</mo><mi>W</mi></msub></math> (view-space <math><mo>(</mo><mo>&#x00B1;</mo><mi>w</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>x</mi></msub><mo>,</mo><mo>&#x00B1;</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>-</mo><msub><mi>e</mi><mi>y</mi></msub><mo>,</mo><mo>-</mo><msub><mi>e</mi><mi>z</mi></msub><mo>)</mo></math>) into (6) yields clip coordinates <math><mo>(</mo><mo>&#x00B1;</mo><msub><mi>e</mi><mi>z</mi></msub><mo>,</mo><mo>&#x00B1;</mo><msub><mi>e</mi><mi>z</mi></msub><mo>,</mo><msub><mi>z</mi><mtext>clip</mtext></msub><mo>,</mo><msub><mi>e</mi><mi>z</mi></msub><mo>)</mo></math>, which normalize to exact NDC <math><mo>(</mo><mo>&#x00B1;</mo><mn>1</mn><mo>,</mo><mo>&#x00B1;</mo><mn>1</mn><mo>)</mo></math> regardless of eye position. For any virtual point <math><mi>P</mi><mo>=</mo><mo>(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>,</mo><msub><mi>p</mi><mi>y</mi></msub><mo>,</mo><msub><mi>p</mi><mi>z</mi></msub><msub><mo>)</mo><mi>W</mi></msub></math>, the viewing ray from <math><mi>E</mi></math> intersects the window plane <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></math> at <math><msub><mi>x</mi><mi>s</mi></msub><mo>=</mo><mo>(</mo><msub><mi>e</mi><mi>z</mi></msub><msub><mi>p</mi><mi>x</mi></msub><mo>-</mo><msub><mi>p</mi><mi>z</mi></msub><msub><mi>e</mi><mi>x</mi></msub><mo>)</mo><mo>/</mo><mo>(</mo><msub><mi>e</mi><mi>z</mi></msub><mo>-</mo><msub><mi>p</mi><mi>z</mi></msub><mo>)</mo></math> (and analogously <math><msub><mi>y</mi><mi>s</mi></msub></math>). Writing a behind-screen point as <math><msub><mi>p</mi><mi>z</mi></msub><mo>=</mo><mo>-</mo><mi>d</mi></math> (<math><mi>d</mi><mo>&gt;</mo><mn>0</mn></math>), pure lateral eye translation <math><mi mathvariant="normal">&Delta;</mi><msub><mi>e</mi><mi>x</mi></msub></math> at fixed <math><msub><mi>e</mi><mi>z</mi></msub></math> produces screen-plane displacement:
+</p>
+<div class="eq-row">
+  <div class="eq-body">
+    <math display="inline">
+      <msub><mi>x</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>e</mi><mi>z</mi></msub><msub><mi>p</mi><mi>x</mi></msub><mo>+</mo><mi>d</mi><mspace width="0.15em"/><msub><mi>e</mi><mi>x</mi></msub></mrow><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>+</mo><mi>d</mi></mrow></mfrac><mo>,</mo><mspace width="1.2em"/>
+      <mi mathvariant="normal">&Delta;</mi><msub><mi>x</mi><mi>s</mi></msub><mo>=</mo><mfrac><mi>d</mi><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>+</mo><mi>d</mi></mrow></mfrac><mspace width="0.15em"/><mi mathvariant="normal">&Delta;</mi><msub><mi>e</mi><mi>x</mi></msub>
+    </math>
+  </div>
+  <div class="eq-num">(7)</div>
+</div>
+<p>
+  Equation&nbsp;(7) clarifies four geometric regimes (Figure&nbsp;3): (1) <em>camera-relative angular motion</em> is larger for nearer objects under comparable viewing conditions because <math><mo>(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>-</mo><msub><mi>e</mi><mi>x</mi></msub><mo>)</mo><mo>/</mo><mo>(</mo><msub><mi>e</mi><mi>z</mi></msub><mo>+</mo><mi>d</mi><mo>)</mo></math> varies more steeply at small <math><mi>d</mi></math>; (2) <em>projected displacement on the stationary window plane</em> increases with depth <math><mi>d</mi></math> (for <math><msub><mi>e</mi><mi>z</mi></msub><mo>=</mo><mn>600&thinsp;mm</mn></math> and <math><mi mathvariant="normal">&Delta;</mi><msub><mi>e</mi><mi>x</mi></msub><mo>=</mo><mn>100&thinsp;mm</mn></math>, <math><mi mathvariant="normal">&Delta;</mi><msub><mi>x</mi><mi>s</mi></msub></math> is 14.29&thinsp;mm at <math><mi>d</mi><mo>=</mo><mn>100&thinsp;mm</mn></math>, 45.45&thinsp;mm at <math><mi>d</mi><mo>=</mo><mn>500&thinsp;mm</mn></math>, and 76.92&thinsp;mm at <math><mi>d</mi><mo>=</mo><mn>2000&thinsp;mm</mn></math>); (3) <em>window-plane points</em> (<math><mi>d</mi><mo>=</mo><mn>0</mn></math>) stay fixed (<math><mi mathvariant="normal">&Delta;</mi><msub><mi>x</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn></math>); and (4) <em>foreground points</em> (<math><msub><mi>p</mi><mi>z</mi></msub><mo>&gt;</mo><mn>0</mn></math>) exhibit reversed screen-plane parallax (<math><mi mathvariant="normal">&Delta;</mi><msub><mi>x</mi><mi>s</mi></msub><mo>=</mo><mo>-</mo><mfrac><msub><mi>p</mi><mi>z</mi></msub><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>-</mo><msub><mi>p</mi><mi>z</mi></msub></mrow></mfrac><mi mathvariant="normal">&Delta;</mi><msub><mi>e</mi><mi>x</mi></msub></math>).
+</p>
+<figure>
+  <img src="figures/fig3_offaxis_projection.svg" alt="Off-axis frustum and screen-plane parallax geometry" style="width:94%;">
+  <figcaption><strong>Figure 3:</strong> (a) Top-down asymmetric frustum with camera view axis perpendicular to the screen (schematic, not to scale). (b) Screen-plane intersection shifts under lateral eye translation <math><mo>+</mo><mi mathvariant="normal">&Delta;</mi><msub><mi>e</mi><mi>x</mi></msub></math>: deeper behind-screen objects shift farther in the eye's direction, <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></math> stays fixed, and foreground geometry (<math><msub><mi>z</mi><mi>W</mi></msub><mo>&gt;</mo><mn>0</mn></math>) shifts oppositely.</figcaption>
+</figure>
+
+<h3>5.2 GPU Homography, Beyond-Bezel Foreground, and Occlusion Ordering</h3>
+<p>
+  <code>ScreenHomography.TryBuild</code> normalizes the four raw distorted screen corners <math><msub><mi>q</mi><mi>i</mi></msub></math> to <math><mo>(</mo><mo>(</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>x</mi></mrow></msub><mo>+</mo><mn>0.5</mn><mo>)</mo><mo>/</mo><mi>W</mi><mo>,</mo><mo>(</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>+</mo><mn>0.5</mn><mo>)</mo><mo>/</mo><mi>H</mi><mo>)</mo></math>, verifies strict convexity, and solves a 3&times;3 planar homography <math><mi>H</mi></math> [7] via <code>Cv2.GetPerspectiveTransform</code> mapping camera UV to portal UV <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo>]</mo><mn>2</mn></msup></math>. We retained a 4-corner homography on the distorted frame rather than full-image undistortion because independent measurements showed only 1.21&thinsp;px median edge bow (3.97&thinsp;px max). <code>WindowCompositor</code> executes a single <code>Graphics.Blit</code> with zero GPU readback, falling back immediately to the clean camera feed whenever pose validation fails.
+</p>
+<p>
+  To render foreground objects (<math><msub><mi>z</mi><mi>W</mi></msub><mo>&gt;</mo><mn>0</mn></math>) across the monitor bezel, a second camera (<code>FullCameraProjection</code>) uses the pose rotation <math><mi>R</mi></math> and calibrated intrinsics <math><mi>K</mi></math> (<math><msub><mi>m</mi><mn>00</mn></msub><mo>=</mo><mn>2</mn><msub><mi>f</mi><mi>x</mi></msub><mo>/</mo><mi>W</mi></math>, <math><msub><mi>m</mi><mn>02</mn></msub><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mo>(</mo><msub><mi>c</mi><mi>x</mi></msub><mo>+</mo><mn>0.5</mn><mo>)</mo><mo>/</mo><mi>W</mi></math>, <math><msub><mi>m</mi><mn>11</mn></msub><mo>=</mo><mn>2</mn><msub><mi>f</mi><mi>y</mi></msub><mo>/</mo><mi>H</mi></math>, <math><msub><mi>m</mi><mn>12</mn></msub><mo>=</mo><mn>2</mn><mo>(</mo><msub><mi>c</mi><mi>y</mi></msub><mo>+</mo><mn>0.5</mn><mo>)</mo><mo>/</mo><mi>H</mi><mo>-</mo><mn>1</mn></math>) to render <code>_ForegroundTex</code>, automatically hidden when <math><msub><mi>e</mi><mi>z</mi></msub><mo>&#x2264;</mo><msub><mi>z</mi><mtext>front</mtext></msub><mo>+</mo><mi>n</mi><mo>+</mo><mn>5&thinsp;mm</mn></math>. In <code>WindowComposite.shader</code>, fragment execution proceeds in three stages: (1) sample the camera frame (<code>_MainTex</code>) as the base color; (2) inside the warped portal <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo>]</mo><mn>2</mn></msup></math>, blend <code>_TunnelTex</code> over the base using either full replacement or green-excess chroma keying (<strong>K</strong>, <math><mi>g</mi><mo>-</mo><mi>max</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>), with opt-in dark-green keying inside the eight Green ArUco marker boxes (<math><mi>G</mi><mo>&#x2208;</mo><mo>{</mo><mn>40</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>}</mo></math> on <code>(0,255,0)</code>); and (3) blend <code>_ForegroundTex</code> over the entire frame via premultiplied alpha <math><msub><mi>C</mi><mtext>fg</mtext></msub><mo>+</mo><msub><mi>C</mi><mtext>base</mtext></msub><mo>(</mo><mn>1</mn><mo>-</mo><msub><mi>&#x03B1;</mi><mtext>fg</mtext></msub><mo>)</mo></math>. Inside the keyed aperture, the resulting visible depth ordering from back to front is: (1) virtual background, (2) real non-green occluder (e.g., hand), and (3) virtual foreground object; outside the aperture, the real room remains visible except where virtual foreground extends across the bezel. This relies on chroma-key segmentation and a fixed compositing order rather than real-world depth sensing.
+</p>
+
+<h2>6. Virtual Environments</h2>
+<p>
+  <code>VirtualWorldManager</code> and <code>VirtualWorldClock</code> share tracking, filtering, and compositing across three worlds (hotkeys <strong>1</strong>–<strong>3</strong>), with <strong>Space</strong> pausing environmental time without interrupting live tracking:
+</p>
+<ul>
+  <li><strong>Calibration Tunnel (1):</strong> Cyan wireframe entrance glued to <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></math> receding to <math><mo>-</mo><mn>1000&thinsp;mm</mn></math>, floor grid to <math><mo>-</mo><mn>2400&thinsp;mm</mn></math>, three shaded blocks with analytical floor shadows at <math><msub><mi>z</mi><mi>W</mi></msub><mo>=</mo><mo>-</mo><mn>100</mn></math>, <math><mo>-</mo><mn>500</mn></math>, and <math><mo>-</mo><mn>2000&thinsp;mm</mn></math>, plus an optional green foreground block at <math><mo>+</mo><mn>100&thinsp;mm</mn></math> (<strong>G</strong>, hidden for <math><msub><mi>e</mi><mi>z</mi></msub><mo>&#x2264;</mo><mn>127&thinsp;mm</mn></math>), rendered to a <code>960&times;540</code> target.</li>
+  <li><strong>Clock Tower (2):</strong> Westminster-inspired Blender cutaway belfry (<code>MaxDepthMm = 960</code>) exposing two backlit dials, ten meshed gears driven continuously across the 20&thinsp;s FBX boundary, and a bell struck every 5&thinsp;s, rendered to a supersampled 1920-wide mipmapped target. Moving laterally when paused reveals rear gears behind the main train.</li>
+  <li><strong>Istanbul (3):</strong> Golden-hour Bosphorus diorama (<code>MaxDepthMm = 4200</code>, scaled for the laptop aperture) with foreground Üsküdar balcony, Kız Kulesi on Salacak islet, a ferry on a 24&thinsp;s crossing cycle passing behind the tower, mirrored water reflections, suspension bridge, and an optional beyond-bezel foreground tea shelf (<strong>G</strong>, <code>66&thinsp;mm</code> forward on external monitor).</li>
+</ul>
+<figure>
+  <div class="grid-2x2">
+    <div class="grid-cell"><img src="../art/fullscreen_laptop/unity/tunnel-offangle.png" alt="Tunnel off-angle preview"><div class="grid-label">(a) Calibration Tunnel (+100 mm FG block)</div></div>
+    <div class="grid-cell"><img src="../art/fullscreen_laptop/unity/clocktower-natural.png" alt="Clock Tower preview"><div class="grid-label">(b) Clock Tower (gears, dials, bell)</div></div>
+    <div class="grid-cell"><img src="../art/fullscreen_laptop/unity/istanbul-natural.png" alt="Istanbul preview"><div class="grid-label">(c) Istanbul (ferry, Kız Kulesi, bridge)</div></div>
+    <div class="grid-cell"><img src="../art/fullscreen_laptop/unity/istanbul-gk-hand.png" alt="Istanbul hand occlusion preview"><div class="grid-label">(d) Istanbul G+K fixed-order occlusion</div></div>
+  </div>
+  <figcaption><strong>Figure 4:</strong> Simulated Unity off-axis previews rendered from calibrated laptop viewpoints (16:9). Panel (d) illustrates the fixed back-to-front keyed depth order: virtual background, real hand, and beyond-bezel tea shelf.</figcaption>
+</figure>
+
+<h2>7. Quantitative Evaluation</h2>
+<p>
+  We define each metric explicitly and separate Editor from standalone and external monitor from laptop runs: <em>processed FPS</em> (compositor callbacks per elapsed Unity second); <em>changed-content FPS</em> (consecutive changes in the 64-bit FNV-1a signature on a 32&times;32 RGB grid per elapsed capture second after 5&thinsp;s warm-up — detecting image-content change rather than guaranteeing global frame uniqueness or physical sensor exposure); <em>valid changed-content FPS</em> (changed signatures with a successful warp over post-warm-up elapsed time, retaining fallback duration in the denominator); <em>tracking validity</em> (<code>Valid %</code> of post-warm-up frames); <em>complete 5&thinsp;s windows</em> (non-overlapping 5&thinsp;s intervals excluding partial tails); <em>CPU <code>update_to_submit_ms</code></em> (frame read/orient through GPU blit submission, excluding sensor/display delay); and <em>filmed end-to-end latency</em> (physical cue to displayed response).
+</p>
+
+<h3>7.1 Screen-Corner Alignment and Jitter Suppression</h3>
+<p>
+  Across 17 physical viewpoints on the external monitor (<code>comparison-20261227-204808.csv</code>), 16 views yielded valid poses (Sample&nbsp;15 diverged at an extreme grazing angle with <math><msub><mi>e</mi><mi>z</mi></msub><mo>&lt;</mo><mn>50&thinsp;mm</mn></math>). Across the 64 valid corners, <code>camera_main.json</code> achieved <strong>2.67&thinsp;px median</strong> error (mean 3.01&thinsp;px, p95 5.68&thinsp;px, max 8.31&thinsp;px), outperforming <code>camera_retry.json</code> (3.20&thinsp;px median, 3.36&thinsp;px mean). Observed edge bow across 68 manual clicks was 1.21&thinsp;px median (3.97&thinsp;px max; Figure&nbsp;5).
+</p>
+<p>
+  In stationary Editor tests after a 5&thinsp;s warmup (Figure&nbsp;6), half-scale detection + <code>CornerSubPix</code> reduced raw 3D RMS from <code>0.648&thinsp;mm</code> (<math><mi>n</mi><mo>=</mo><mn>2048</mn></math>) to <code>0.176&thinsp;mm</code> (<math><mi>n</mi><mo>=</mo><mn>3536</mn></math>, 101.02&thinsp;s). Enabling the One Euro filter further reduced 3D RMS to <code>0.171&thinsp;mm</code> (&minus;2.7%), median frame-to-frame step from <strong>0.0200 to 0.0060&thinsp;mm (&minus;69.9%)</strong>, and p95 step from 0.0651 to 0.0148&thinsp;mm (&minus;77.2%). During dynamic motion with two deliberate lens-cover gaps &ge;0.4&thinsp;s (1,965 valid poses, 1,945 consecutive pairs), median raw-to-filtered separation was 3.82&thinsp;mm, p95 step dropped 48.9% (8.91 to 4.56&thinsp;mm), and both gaps resumed at 0.000&thinsp;mm separation.
+</p>
+<figure>
+  <img src="figures/m5_alignment_errors.svg" alt="Screen alignment errors" style="width:88%;">
+  <figcaption><strong>Figure 5:</strong> Independent screen-corner alignment error across 16 valid viewpoints (Sample&nbsp;15 excluded) and observed vs. predicted edge bow.</figcaption>
+</figure>
+<figure>
+  <img src="figures/m5_jitter_and_filtering.svg" alt="Jitter and One Euro filtering" style="width:88%;">
+  <figcaption><strong>Figure 6:</strong> (a) Stationary eye <math><mi>Z</mi></math> deviation before/after One Euro filtering. (b) Moving eye <math><mi>X</mi></math> trajectory with lens-cover loss (shaded) and immediate reset.</figcaption>
+</figure>
+
+<h3>7.2 Throughput, Stage Optimization, and Filmed End-to-End Latency</h3>
+<p>
+  In Editor Tunnel composites (Figure&nbsp;7), the half-scale ArUco optimization raised post-warmup changed-content throughput from 28.87&thinsp;FPS (median <code>gray_detect_ms</code> 15.11&thinsp;ms, <code>update_to_submit_ms</code> 28.17&thinsp;ms) to <strong>41.16&thinsp;FPS</strong> moving (<code>gray_detect_ms</code> 5.28&thinsp;ms, <code>update_to_submit_ms</code> 18.06&thinsp;ms) and 34.72&thinsp;valid changed FPS stationary (19/19 five-second windows &ge;30&thinsp;FPS).
+</p>
+<p>
+  Filmed end-to-end latency was measured by capturing the physical event and displayed image together (Figure&nbsp;8). At 30&thinsp;Hz recording (&plusmn;33–67&thinsp;ms manual cue uncertainty), historical Camo USB preview measured 267&thinsp;ms median (<math><mi>n</mi><mo>=</mo><mn>4</mn></math>), Unity Editor camera-only measured 300&thinsp;ms (<math><mi>n</mi><mo>=</mo><mn>5</mn></math>), and pre-optimization composite measured 333&thinsp;ms (<math><mi>n</mi><mo>=</mo><mn>5</mn></math>). At 60&thinsp;Hz recording (&plusmn;17–33&thinsp;ms uncertainty), optimized Editor composite camera-path latency measured <strong>283&thinsp;ms</strong> median (<math><mi>n</mi><mo>=</mo><mn>5</mn></math>, range 283–300&thinsp;ms) with filter OFF and ON, while right-to-left virtual-view response measured <strong>283&thinsp;ms</strong> (<math><mi>n</mi><mo>=</mo><mn>4</mn></math>) with filter OFF and <strong>317&thinsp;ms</strong> (<math><mi>n</mi><mo>=</mo><mn>4</mn></math>, range 300–317&thinsp;ms) with filter ON. Because these runs come from separate sessions and recording rates, differences across experiments cannot be subtracted to isolate individual Unity or optimization stage contributions; nevertheless, substantial delay was already observable in the standalone camera preview, whereas measured host CPU <code>update_to_submit_ms</code> in the final standalone evaluation was ~17–19&thinsp;ms. In separate camera-selection trials, DroidCam USB showed lower preview/baseline medians (200&thinsp;ms at 30&thinsp;Hz; 183&thinsp;ms preview and 234&thinsp;ms baseline at 60&thinsp;Hz, <math><mi>n</mi><mo>=</mo><mn>5</mn></math>), but delivered only 28.57 changed-content FPS in Unity on Dec&nbsp;27 and did not persist free-tier settings across restarts, so Camo was retained.
+</p>
+<figure>
+  <img src="figures/m5_fps_and_stages.svg" alt="Throughput and CPU stage breakdown" style="width:88%;">
+  <figcaption><strong>Figure 7:</strong> (a) Post-warmup changed-content FPS across camera and composite modes. (b) Median CPU stage breakdown before and after half-scale ArUco optimization.</figcaption>
+</figure>
+<figure>
+  <img src="figures/m5_latency_comparison.svg" alt="Filmed end-to-end latency comparison" style="width:86%;">
+  <figcaption><strong>Figure 8:</strong> Filmed sensor-to-display latency (medians, ranges, and individual cues) across Camo and DroidCam configurations under their original recording conditions.</figcaption>
+</figure>
+
+<h3>7.3 Earlier Rehearsals vs. Final Standalone Per-World Evaluation</h3>
+<table>
+  <caption>Table 1: Earlier standalone laptop rehearsals (Dec 28–29, 1920&times;1080 Camo, <code>BOE0CFD</code>). Sessions used distinct movement/occlusion sequences and are not controlled A/B comparisons.</caption>
+  <thead>
+    <tr>
+      <th>Tracking Mode / Session</th>
+      <th class="num">Span (s)</th>
+      <th class="num">Changed FPS</th>
+      <th class="num">Valid Changed FPS</th>
+      <th class="num">5&thinsp;s Win &ge;30</th>
+      <th class="num">Valid %</th>
+      <th class="num">Med. RMS</th>
+      <th>Notes / Max Loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Green ArUco (Dec 29, mixed move)</td>
+      <td class="num">111.52</td>
+      <td class="num">47.17</td>
+      <td class="num"><strong>45.42</strong></td>
+      <td class="num">19 / 21</td>
+      <td class="num">96.4%</td>
+      <td class="num">1.71 px</td>
+      <td>Tunnel + Istanbul; 1.57&thinsp;s loss; tone unlogged</td>
+    </tr>
+    <tr>
+      <td>Fullscreen Green Chroma-Gated (Dec 28)</td>
+      <td class="num">49.30</td>
+      <td class="num">42.48</td>
+      <td class="num"><strong>42.48</strong></td>
+      <td class="num">8 / 8</td>
+      <td class="num">100.0%</td>
+      <td class="num">1.61 px</td>
+      <td>B&amp;W markers + chroma gate; Istanbul G+K 44.17</td>
+    </tr>
+    <tr>
+      <td>Markerless (Dec 28, Seg 1 / Seg 2)</td>
+      <td class="num">102.4 / 677.8</td>
+      <td class="num">45.56 / 45.14</td>
+      <td class="num">41.47 / 34.50</td>
+      <td class="num">18/19, 101/134</td>
+      <td class="num">91.1 / 76.3%</td>
+      <td class="num">0.75 / 0.81 px</td>
+      <td>Line RMS; Seg 2 had 82.35&thinsp;s single-side dropout</td>
+    </tr>
+    <tr>
+      <td>Markerless (Dec 29, move + delib. loss)</td>
+      <td class="num">204.46</td>
+      <td class="num">44.96</td>
+      <td class="num"><strong>16.00</strong></td>
+      <td class="num">8 / 39</td>
+      <td class="num">34.5%</td>
+      <td class="num">0.78 px</td>
+      <td>54.53&thinsp;s loss; 5,571 <code>INSUFFICIENT_EDGES</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 2: Final standalone per-world evaluation (Dec 29, Green ArUco, RTX&thinsp;3050 Laptop GPU, 1920&times;1080 Camo USB, <code>camera_main.json</code>, <code>window_laptop_green_aruco.json</code>, One Euro filter ON).</caption>
+  <thead>
+    <tr>
+      <th>Test / Condition</th>
+      <th class="num">Post-W. (s)</th>
+      <th class="num">Cam. FPS</th>
+      <th class="num">Valid FPS</th>
+      <th class="num">5&thinsp;s Win &ge;30 (Range)</th>
+      <th class="num">Valid %</th>
+      <th class="num">Med. RMS</th>
+      <th class="num">Med. CPU</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1. Tunnel stationary (baseline)</td><td class="num">72.75</td><td class="num">43.50</td><td class="num"><strong>43.50</strong></td><td class="num">14/14 (36.0–48.2)</td><td class="num">100.0%</td><td class="num">1.57 px</td><td class="num">18.39 ms</td></tr>
+    <tr><td>2. Tunnel moving (baseline)</td><td class="num">75.79</td><td class="num">46.53</td><td class="num"><strong>42.92</strong></td><td class="num">14/15 (28.6–49.8)</td><td class="num">92.3%</td><td class="num">1.48 px</td><td class="num">17.81 ms</td></tr>
+    <tr><td>3. Clock Tower stationary (baseline)</td><td class="num">78.40</td><td class="num">47.69</td><td class="num"><strong>47.69</strong></td><td class="num">15/15 (45.2–50.2)</td><td class="num">100.0%</td><td class="num">1.37 px</td><td class="num">17.37 ms</td></tr>
+    <tr><td>4. Clock Tower moving (baseline)</td><td class="num">75.70</td><td class="num">48.20</td><td class="num"><strong>47.13</strong></td><td class="num">15/15 (39.8–50.8)</td><td class="num">97.8%</td><td class="num">1.72 px</td><td class="num">17.14 ms</td></tr>
+    <tr><td>5. Istanbul stationary (baseline)</td><td class="num">77.69</td><td class="num">48.04</td><td class="num"><strong>48.04</strong></td><td class="num">15/15 (46.0–49.6)</td><td class="num">100.0%</td><td class="num">1.62 px</td><td class="num">17.10 ms</td></tr>
+    <tr><td>6. Istanbul moving (baseline)</td><td class="num">75.60</td><td class="num">45.66</td><td class="num"><strong>42.11</strong></td><td class="num">15/15 (34.8–49.8)</td><td class="num">92.4%</td><td class="num">1.52 px</td><td class="num">17.88 ms</td></tr>
+    <tr><td>7. Tunnel FG + Key (supp., tail &ge;38377)</td><td class="num">54.61</td><td class="num">45.69</td><td class="num">41.48</td><td class="num">10/10 (30.0–47.2)</td><td class="num">90.8%</td><td class="num">1.74 px</td><td class="num">18.74 ms</td></tr>
+    <tr><td>8. Istanbul FG + Key (supp., tail &ge;41678)</td><td class="num">58.13</td><td class="num">46.00</td><td class="num">39.70</td><td class="num">9/11 (18.2–46.8)</td><td class="num">86.3%</td><td class="num">1.56 px</td><td class="num">18.53 ms</td></tr>
+    <tr><td>9. Stress &amp; recovery (Tunnel + Istanbul)</td><td class="num">102.76</td><td class="num">48.21</td><td class="num">39.73</td><td class="num">15/20 (14.0–49.4)</td><td class="num">82.4%</td><td class="num">1.61 px</td><td class="num">17.32 ms</td></tr>
+  </tbody>
+</table>
+<figure>
+  <img src="figures/m7_final_performance.svg" alt="Final standalone per-world performance" style="width:76%;">
+  <figcaption><strong>Figure 9:</strong> Final standalone Green ArUco evaluation. (a) Primary baseline tests (Runs 1–6) exceed 42 valid changed FPS across all worlds, with 88/89 windows &ge;30&thinsp;FPS. (b) Supplementary G+K tails (Runs 7–8) and stress/recovery (Run 9) used distinct motions and occlusions.</figcaption>
+</figure>
+<p>
+  <strong>Baseline &amp; Jitter (Runs 1–6):</strong> With animation active and foreground/key off, all three worlds exceeded 42 valid changed-content FPS in both stationary (43.50–48.04&thinsp;FPS, 100% valid) and moving (42.11–47.13&thinsp;FPS, 92.3–97.8% valid) conditions, passing 88/89 complete 5&thinsp;s windows &ge;30&thinsp;FPS (single dip: moving Tunnel at 28.6&thinsp;FPS, 274 fallbacks across 18 spans, max 1.41&thinsp;s). Median CPU <code>update_to_submit_ms</code> remained 17.10–18.39&thinsp;ms, and median marker reprojection RMS was 1.37–1.72&thinsp;px. On the laptop panel (separate from M5 external-monitor Editor tests), stationary 3D RMS (raw&rarr;filtered) improved from 0.357&rarr;0.329&thinsp;mm (Tunnel), 0.445&rarr;0.427&thinsp;mm (Clock Tower), and 0.273&rarr;0.227&thinsp;mm (Istanbul), while median successive displacement fell from 0.072&rarr;0.016, 0.069&rarr;0.014, and 0.077&rarr;0.015&thinsp;mm (~78–81% step reduction).
+</p>
+<p>
+  <strong>Supplementary G+K &amp; Stress/Recovery (Runs 7–9):</strong> Continuous tails from frames 38377 and 41678 (excluding 5&thinsp;s warm-up) verified foreground rendering and chroma keying on every valid warp while retaining all fallbacks (41.48 and 39.70 valid changed FPS); because these shorter runs used different motions and occlusions, they do not establish a causal FPS cost. Run&nbsp;9 began with 7.04&thinsp;s of invalid captures before recovering at frame 45663; post-warm-up, 44 loss spans occurred (longest 3.94&thinsp;s from first to last invalid capture, including physical obstruction duration) and ended valid across Tunnel and Istanbul (no pause logged).
+</p>
+
+<h2>8. Limitations, Conclusion, and References</h2>
+<p>
+  <strong>Limitations.</strong> The Camo USB preview alone showed 267&thinsp;ms median delay in a 30&thinsp;Hz recording. The standalone CPU interval from update to submission was about 17–19&thinsp;ms. These measurements cannot isolate the contribution of each pipeline stage. At grazing angles, PnP can diverge (sample 15). Markerless tracking can fail when too little of one edge remains visible. Lowering display brightness reduced head-on glare, but green objects still disappear under chroma keying. The foreground always covers the hand regardless of its actual depth. The system supports one composited window and does not drive a direct-view fish-tank display.
+</p>
+<p>
+  <strong>Conclusion.</strong> The calibrated system combined ArUco tracking, filtered off-axis rendering and GPU compositing to deliver 42.11–48.04 valid changed FPS across six standalone baseline runs in three worlds.
+</p>
+<p>
+  <strong>AI assistance disclosure.</strong> I used AI tools to implement and debug code, create 3D assets through Blender scripts, analyze performance, draft documentation and review code. I directed development, set up the hardware, calibrated the camera, ran the experiments and reviewed the implementation and results.
+</p>
+
+<ol class="refs">
+  <li>C. Ware, K. Arthur, and K. S. Booth, &ldquo;Fish tank virtual reality,&rdquo; in <em>Proc. INTERCHI &rsquo;93 / CHI &rsquo;93</em>, 1993.</li>
+  <li>Z. Zhang, &ldquo;A flexible new technique for camera calibration,&rdquo; <em>IEEE Trans. Pattern Anal. Mach. Intell.</em>, vol. 22, no. 11, pp. 1330&ndash;1334, 2000.</li>
+  <li>S. Garrido-Jurado, R. Mu&ntilde;oz-Salinas, F. J. Madrid-Cuevas, and M. J. Mar&iacute;n-Jim&eacute;nez, &ldquo;Automatic generation and detection of highly reliable fiducial markers under occlusion,&rdquo; <em>Pattern Recognition</em>, vol. 47, no. 6, pp. 2280&ndash;2292, 2014.</li>
+  <li>T. Collins and A. Bartoli, &ldquo;Infinitesimal plane-based pose estimation,&rdquo; <em>Int. J. Comput. Vis.</em>, vol. 109, no. 3, pp. 252&ndash;286, 2014.</li>
+  <li>G. Casiez, N. Roussel, and D. Vogel, &ldquo;1&euro; filter: A simple speed-based low-pass filter for noisy input in interactive systems,&rdquo; in <em>Proc. CHI &rsquo;12</em>, pp. 2527&ndash;2530, 2012.</li>
+  <li>R. Kooima, &ldquo;Generalized perspective projection,&rdquo; Technical Note, 2009.</li>
+  <li>R. Hartley and A. Zisserman, <em>Multiple View Geometry in Computer Vision</em>, 2nd ed. Cambridge University Press, 2004.</li>
+</ol>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+video,mode,event,real_frame,preview_frame,real_pts_s,preview_pts_s,gap_frames,latency_ms
+footage5_droidcam60_preview_note20_60fps.mp4,droidcam60_usb_preview,1,284,295,4.743011,4.926333,11,183.322
+footage5_droidcam60_preview_note20_60fps.mp4,droidcam60_usb_preview,2,579,590,9.659644,9.842978,11,183.334
+footage5_droidcam60_preview_note20_60fps.mp4,droidcam60_usb_preview,3,842,853,14.042944,14.226278,11,183.334
+footage5_droidcam60_preview_note20_60fps.mp4,droidcam60_usb_preview,4,1094,1105,18.242922,18.426256,11,183.334
+footage5_droidcam60_preview_note20_60fps.mp4,droidcam60_usb_preview,5,1340,1351,22.342900,22.526233,11,183.333

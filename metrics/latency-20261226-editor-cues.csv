@@ -1,0 +1,15 @@
+video,mode,event,real_frame,preview_frame,real_pts_s,preview_pts_s,gap_frames,latency_ms
+footage3_30fps.mp4,camo_preview,1,124,133,4.195644,4.495522,9,299.878
+footage3_30fps.mp4,camo_preview,2,277,285,9.293611,9.560167,8,266.556
+footage3_30fps.mp4,camo_preview,3,432,440,14.458211,14.724767,8,266.556
+footage3_30fps.mp4,camo_preview,4,597,605,19.956011,20.222567,8,266.556
+footage3_30fps.mp4,editor_camera_baseline,1,2638,2647,87.962122,88.262011,9,299.889
+footage3_30fps.mp4,editor_camera_baseline,2,2816,2822,93.893089,94.093011,6,199.922
+footage3_30fps.mp4,editor_camera_baseline,3,2977,2985,99.257611,99.524167,8,266.556
+footage3_30fps.mp4,editor_camera_baseline,4,3124,3134,104.155644,104.488844,10,333.200
+footage3_30fps.mp4,editor_camera_baseline,5,3287,3296,109.586811,109.886689,9,299.878
+footage3_30fps.mp4,editor_raw_composite,1,5390,5400,179.658767,179.991967,10,333.200
+footage3_30fps.mp4,editor_raw_composite,2,5557,5567,185.223211,185.556411,10,333.200
+footage3_30fps.mp4,editor_raw_composite,3,5703,5711,190.087922,190.354489,8,266.567
+footage3_30fps.mp4,editor_raw_composite,4,5843,5853,194.752722,195.085922,10,333.200
+footage3_30fps.mp4,editor_raw_composite,5,5989,5998,199.617444,199.917322,9,299.878

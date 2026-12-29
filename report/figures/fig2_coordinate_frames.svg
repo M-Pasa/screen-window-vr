@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" style="background:#ffffff;font-family:'Segoe UI',Arial,sans-serif;">
+  <title>Coordinate Frames and Physical Display Marker Models</title>
+  <defs>
+    <marker id="arr-x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="480" y="24" font-size="15.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Coordinate Frame Conventions and Physical Display Geometry (All Units in mm)</text>
+
+  <!-- Panel A -->
+  <rect x="14" y="38" width="464" height="348" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="246" y="58" font-size="12.5" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(a) Window (W), Camera (C), and Unity (U) Frames (Not to scale)</text>
+
+  <!-- Isometric Screen Plane (z_W = 0) -->
+  <!-- Virtual depth region behind screen -->
+  <polygon points="85,175 265,140 265,260 85,295" fill="#e2e8f0" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="92" y="309" font-size="10.2" fill="#475569">Virtual World V = W (z_W &lt; 0)</text>
+
+  <!-- Physical Screen Aperture -->
+  <polygon points="125,160 305,125 305,245 125,280" fill="#eff6ff" fill-opacity="0.85" stroke="#1e3a5f" stroke-width="2.2"/>
+  <text x="215" y="114" font-size="10.5" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Screen Plane (z_W = 0)</text>
+  <text x="120" y="156" font-size="10.2" fill="#334155" text-anchor="end">TL (-w/2, +h/2, 0)</text>
+  <text x="311" y="127" font-size="10.2" fill="#334155">TR (+w/2, +h/2, 0)</text>
+  <text x="272" y="268" font-size="10.2" fill="#334155" text-anchor="end">BR (+w/2, -h/2, 0)</text>
+  <text x="120" y="288" font-size="10.2" fill="#334155" text-anchor="end">BL (-w/2, -h/2, 0)</text>
+
+  <!-- W Origin (215, 202.5) -->
+  <circle cx="215" cy="202.5" r="4" fill="#0f172a"/>
+  <text x="204" y="217" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="end">W</text>
+  <!-- +x_W right along screen -->
+  <line x1="215" y1="202.5" x2="275" y2="191" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-x)"/>
+  <text x="277" y="205" font-size="10.5" font-weight="bold" fill="#dc2626">+x_W</text>
+  <!-- +y_W up -->
+  <line x1="215" y1="202.5" x2="215" y2="148" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-y)"/>
+  <text x="221" y="154" font-size="10.5" font-weight="bold" fill="#16a34a">+y_W</text>
+  <!-- +z_W out toward viewer -->
+  <line x1="215" y1="202.5" x2="290" y2="257" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-z)"/>
+  <text x="293" y="274" font-size="10.5" font-weight="bold" fill="#2563eb">+z_W (viewer)</text>
+
+  <!-- Camera Frame C at Eye E_W -->
+  <circle cx="388" cy="238" r="5" fill="#0f172a"/>
+  <text x="388" y="224" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">C (E_W = -R^T t)</text>
+  <!-- +x_C right -->
+  <line x1="388" y1="238" x2="438" y2="228" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-x)"/>
+  <text x="441" y="232" font-size="10" font-weight="bold" fill="#dc2626">+x_C</text>
+  <!-- +y_C DOWN (OpenCV) -->
+  <line x1="388" y1="238" x2="388" y2="292" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-y)"/>
+  <text x="394" y="297" font-size="10" font-weight="bold" fill="#16a34a">+y_C (down)</text>
+  <!-- +z_C forward toward screen -->
+  <line x1="388" y1="238" x2="326" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-z)"/>
+  <text x="348" y="185" font-size="10" font-weight="bold" fill="#2563eb" text-anchor="middle">+z_C (fwd)</text>
+
+  <!-- Rigid Transform Equation Box -->
+  <rect x="28" y="320" width="436" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="246" y="339" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">PnP Pose:  X_C = R X_W + t   (OpenCV C: right, down, forward)</text>
+  <text x="246" y="358" font-size="10.8" fill="#334155" text-anchor="middle">Unity Frame U (left-handed):  (x_U, y_U, z_U) = (x_W, y_W, -z_W)   [1 unit = 1 mm]</text>
+
+  <!-- Panel B -->
+  <rect x="490" y="38" width="456" height="348" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="718" y="58" font-size="12.5" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(b) Calibrated Physical Display &amp; Marker Layouts</text>
+
+  <!-- External Monitor Schematic -->
+  <text x="602" y="82" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">External Monitor (window_config.json)</text>
+  <text x="602" y="97" font-size="10.2" fill="#475569" text-anchor="middle">476 x 269 mm | 30 mm paper markers, z = +4 mm</text>
+  <!-- Bezel -->
+  <rect x="512" y="108" width="180" height="122" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Active Screen -->
+  <rect x="530" y="126" width="144" height="86" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+  <text x="602" y="173" font-size="10.5" font-weight="bold" fill="#0369a1" text-anchor="middle">476 x 269 mm</text>
+  <!-- 8 Bezel Markers (IDs 0..7) -->
+  <rect x="514" y="110" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="521" y="120" font-size="8.5" font-weight="bold" text-anchor="middle">0</text>
+  <rect x="595" y="110" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="602" y="120" font-size="8.5" font-weight="bold" text-anchor="middle">1</text>
+  <rect x="676" y="110" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="683" y="120" font-size="8.5" font-weight="bold" text-anchor="middle">2</text>
+  <rect x="676" y="162" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="683" y="172" font-size="8.5" font-weight="bold" text-anchor="middle">3</text>
+  <rect x="676" y="214" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="683" y="224" font-size="8.5" font-weight="bold" text-anchor="middle">4</text>
+  <rect x="595" y="214" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="602" y="224" font-size="8.5" font-weight="bold" text-anchor="middle">5</text>
+  <rect x="514" y="214" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="521" y="224" font-size="8.5" font-weight="bold" text-anchor="middle">6</text>
+  <rect x="514" y="162" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="0.8"/><text x="521" y="172" font-size="8.5" font-weight="bold" text-anchor="middle">7</text>
+
+  <!-- Laptop Green ArUco Schematic -->
+  <text x="832" y="82" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Laptop Green ArUco (BOE0CFD)</text>
+  <text x="832" y="97" font-size="10.2" fill="#475569" text-anchor="middle">346 x 195 mm | 21.65 mm digital, z = 0 mm</text>
+  <!-- Bezel -->
+  <rect x="742" y="108" width="180" height="122" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Fullscreen Green Active Panel -->
+  <rect x="752" y="118" width="160" height="102" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="832" y="173" font-size="10.5" font-weight="bold" fill="#052e16" text-anchor="middle">346 x 195 mm</text>
+  <!-- 8 Coplanar Green Markers -->
+  <rect x="756" y="122" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="762.5" y="132" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">0</text>
+  <rect x="825.5" y="122" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="832" y="132" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <rect x="895" y="122" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="901.5" y="132" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+  <rect x="895" y="162.5" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="901.5" y="172.5" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">3</text>
+  <rect x="895" y="203" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="901.5" y="213" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+  <rect x="825.5" y="203" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="832" y="213" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+  <rect x="756" y="203" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="762.5" y="213" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">6</text>
+  <rect x="756" y="162.5" width="13" height="13" fill="#14532d" stroke="#052e16" stroke-width="0.8"/><text x="762.5" y="172.5" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">7</text>
+
+  <!-- Summary Table inside Panel B -->
+  <rect x="506" y="248" width="424" height="126" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="518" y="268" font-size="10.8" font-weight="bold" fill="#1e3a5f">Profile</text>
+  <text x="665" y="268" font-size="10.8" font-weight="bold" fill="#1e3a5f">Aperture (mm)</text>
+  <text x="772" y="268" font-size="10.8" font-weight="bold" fill="#1e3a5f">Markers / z_W</text>
+  <line x1="514" y1="274" x2="922" y2="274" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text x="518" y="292" font-size="10.2" fill="#334155">window_config.json</text>
+  <text x="665" y="292" font-size="10.2" fill="#334155">476.0 x 269.0</text>
+  <text x="772" y="292" font-size="10.2" fill="#334155">8 paper (30 mm, +4 mm)</text>
+
+  <text x="518" y="311" font-size="10.2" fill="#334155">window_laptop_green_aruco</text>
+  <text x="665" y="311" font-size="10.2" fill="#334155">346.0 x 195.0</text>
+  <text x="772" y="311" font-size="10.2" fill="#334155">8 green (21.65 mm, 0 mm)</text>
+
+  <text x="518" y="330" font-size="10.2" fill="#334155">window_laptop_fullscreen</text>
+  <text x="665" y="330" font-size="10.2" fill="#334155">346.0 x 195.0</text>
+  <text x="772" y="330" font-size="10.2" fill="#334155">8 B&amp;W (21.65 mm, 0 mm)</text>
+
+  <text x="518" y="349" font-size="10.2" fill="#334155">window_laptop_digital</text>
+  <text x="665" y="349" font-size="10.2" fill="#334155">284.73 x 133.61</text>
+  <text x="772" y="349" font-size="10.2" fill="#334155">8 inset (21.65 mm, 0 mm)</text>
+
+  <text x="518" y="368" font-size="10.2" fill="#334155">window_laptop_markerless</text>
+  <text x="665" y="368" font-size="10.2" fill="#334155">346.0 x 195.0</text>
+  <text x="772" y="368" font-size="10.2" fill="#334155">0 (4 green edges, 0 mm)</text>
+</svg>

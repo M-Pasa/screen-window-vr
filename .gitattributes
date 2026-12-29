@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.fbx binary
+*.blend binary
+*.pdf binary
+*.png binary

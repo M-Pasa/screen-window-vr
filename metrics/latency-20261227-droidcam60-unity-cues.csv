@@ -1,0 +1,6 @@
+video,mode,event,real_frame,preview_frame,real_pts_s,preview_pts_s,gap_frames,latency_ms
+footage6_droidcam60_unity_note20_60fps.mp4,droidcam_unity_camera_baseline,1,78,92,1.303944,1.537989,14,234.045
+footage6_droidcam60_unity_note20_60fps.mp4,droidcam_unity_camera_baseline,2,326,340,5.449822,5.683867,14,234.045
+footage6_droidcam60_unity_note20_60fps.mp4,droidcam_unity_camera_baseline,3,583,596,9.746156,9.963478,13,217.322
+footage6_droidcam60_unity_note20_60fps.mp4,droidcam_unity_camera_baseline,4,826,840,13.808444,14.042489,14,234.045
+footage6_droidcam60_unity_note20_60fps.mp4,droidcam_unity_camera_baseline,5,1055,1068,17.636689,17.854022,13,217.333

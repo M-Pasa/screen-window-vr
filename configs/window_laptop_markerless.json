@@ -1,0 +1,59 @@
+{
+  "monitor_name": "laptop_boe0cfd_markerless",
+  "units": "mm",
+  "frame_convention": "W origin is the full physical display center. Positive x is right, positive y is up, and positive z is toward the camera.",
+  "display_hardware": {
+    "panel_id": "BOE0CFD",
+    "native_resolution_px": [
+      1920,
+      1080
+    ],
+    "edid_active_mm": [
+      344.0,
+      194.0
+    ],
+    "measured_active_mm": [
+      346.0,
+      195.0
+    ],
+    "windows_scaling_percent": 125,
+    "virtual_window_rect_px": [
+      0,
+      0,
+      1920,
+      1080
+    ]
+  },
+  "screen_width_mm": 346.0,
+  "screen_height_mm": 195.0,
+  "screen_corners_W_mm": {
+    "top_left": [
+      -173.0,
+      97.5,
+      0.0
+    ],
+    "top_right": [
+      173.0,
+      97.5,
+      0.0
+    ],
+    "bottom_right": [
+      173.0,
+      -97.5,
+      0.0
+    ],
+    "bottom_left": [
+      -173.0,
+      -97.5,
+      0.0
+    ]
+  },
+  "tracker": {
+    "mode": "markerless_green_screen",
+    "dictionary": "",
+    "marker_size_mm": 0.0,
+    "marker_mask_padding_mm": 0.0,
+    "comment": "Experimental markerless tracking using a uniform fullscreen green display (0, 255, 0) on the 346 x 195 mm BOE0CFD panel.",
+    "markers": []
+  }
+}

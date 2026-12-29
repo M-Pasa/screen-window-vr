@@ -1,0 +1,4 @@
+Unity 6000.7.0f1, 2 job workers, Burst compilation disabled
+Belfry draw benchmark 360 frames in 2.031s, 177.27 FPS
+Belfry synthetic composite benchmark 360 valid frames in 4.760s, 75.62 FPS
+Unity EditMode tests passed 60 of 60

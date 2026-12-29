@@ -1,0 +1,11 @@
+video,mode,event,real_frame,preview_frame,real_pts_s,preview_pts_s,gap_frames,latency_ms
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_off,1,489,506,8.171011,8.454344,17,283.333
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_off,2,788,805,13.154311,13.437644,17,283.333
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_off,3,1066,1084,17.787622,18.087622,18,300.000
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_off,4,1374,1392,22.920922,23.220922,18,300.000
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_off,5,1714,1731,28.587556,28.870889,17,283.333
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_on,1,2705,2722,45.104122,45.387456,17,283.334
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_on,2,3019,3037,50.337422,50.637422,18,300.000
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_on,3,3299,3317,55.004056,55.304056,18,300.000
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_on,4,3598,3615,59.987367,60.270689,17,283.322
+footage7_droidcam60_experiment_a_note20_60fps.mp4,camo_opt_composite_filter_on,5,3914,3931,65.254000,65.537322,17,283.322

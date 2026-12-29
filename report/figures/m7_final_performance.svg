@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="365" viewBox="0 0 960 365" style="background:#ffffff;font-family:Segoe UI, Arial, sans-serif;">
+<title>Final Standalone Per-World Performance (Green ArUco, 1920x1080)</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="480.0" y="24.0" font-size="15.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Final Standalone Per-World Valid Changed-Content FPS (Green ArUco, 1920x1080)</text>
+<text x="480.0" y="42.0" font-size="10.8" font-weight="normal" fill="#475569" text-anchor="middle">Bars show post-warmup valid changed FPS (fallback time retained). Whiskers show complete 5 s window min-max range.</text>
+<rect x="16.0" y="54.0" width="560.0" height="296.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+<text x="314.0" y="72.0" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(a) Primary Baseline Evaluation (Runs 1-6: FG/Key OFF)</text>
+<line x1="68.0" y1="295.0" x2="560.0" y2="295.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="299.0" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">0</text>
+<line x1="68.0" y1="255.5" x2="560.0" y2="255.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="259.5" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">10</text>
+<line x1="68.0" y1="216.1" x2="560.0" y2="216.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="220.1" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">20</text>
+<line x1="68.0" y1="176.6" x2="560.0" y2="176.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="180.6" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">30</text>
+<line x1="68.0" y1="137.2" x2="560.0" y2="137.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="141.2" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">40</text>
+<line x1="68.0" y1="97.7" x2="560.0" y2="97.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60.0" y="101.7" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">50</text>
+<text x="30.0" y="186.5" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">FPS</text>
+<line x1="68.0" y1="176.6" x2="560.0" y2="176.6" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="362.0" y="162.6" width="68.0" height="13.0" fill="#f8fafc" stroke="none" stroke-width="1" rx="2"/>
+<text x="396.0" y="172.6" font-size="9.5" font-weight="bold" fill="#dc2626" text-anchor="middle">30 FPS target</text>
+<line x1="68.0" y1="295.0" x2="560.0" y2="295.0" stroke="#64748b" stroke-width="1.2"/>
+<line x1="68.0" y1="78.0" x2="68.0" y2="295.0" stroke="#64748b" stroke-width="1.2"/>
+<rect x="108.0" y="123.4" width="38.0" height="171.6" fill="#2563eb" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="127.0" y1="153.0" x2="127.0" y2="104.8" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="122.0" y1="153.0" x2="132.0" y2="153.0" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="122.0" y1="104.8" x2="132.0" y2="104.8" stroke="#0f172a" stroke-width="1.4"/>
+<text x="127.0" y="98.8" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">43.50</text>
+<rect x="154.0" y="125.7" width="38.0" height="169.3" fill="#0d9488" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="173.0" y1="182.2" x2="173.0" y2="98.5" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="168.0" y1="182.2" x2="178.0" y2="182.2" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="168.0" y1="98.5" x2="178.0" y2="98.5" stroke="#0f172a" stroke-width="1.4"/>
+<text x="173.0" y="92.5" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">42.92</text>
+<text x="150.0" y="312.0" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Calibration Tunnel</text>
+<rect x="272.0" y="106.8" width="38.0" height="188.2" fill="#2563eb" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="291.0" y1="116.7" x2="291.0" y2="96.9" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="286.0" y1="116.7" x2="296.0" y2="116.7" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="286.0" y1="96.9" x2="296.0" y2="96.9" stroke="#0f172a" stroke-width="1.4"/>
+<text x="291.0" y="90.9" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">47.69</text>
+<rect x="318.0" y="109.0" width="38.0" height="186.0" fill="#0d9488" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="337.0" y1="138.0" x2="337.0" y2="94.6" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="332.0" y1="138.0" x2="342.0" y2="138.0" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="332.0" y1="94.6" x2="342.0" y2="94.6" stroke="#0f172a" stroke-width="1.4"/>
+<text x="337.0" y="88.6" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">47.13</text>
+<text x="314.0" y="312.0" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Clock Tower</text>
+<rect x="436.0" y="105.5" width="38.0" height="189.5" fill="#2563eb" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="455.0" y1="113.5" x2="455.0" y2="99.3" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="450.0" y1="113.5" x2="460.0" y2="113.5" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="450.0" y1="99.3" x2="460.0" y2="99.3" stroke="#0f172a" stroke-width="1.4"/>
+<text x="455.0" y="93.3" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">48.04</text>
+<rect x="482.0" y="128.8" width="38.0" height="166.2" fill="#0d9488" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="501.0" y1="157.7" x2="501.0" y2="98.5" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="496.0" y1="157.7" x2="506.0" y2="157.7" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="496.0" y1="98.5" x2="506.0" y2="98.5" stroke="#0f172a" stroke-width="1.4"/>
+<text x="501.0" y="92.5" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">42.11</text>
+<text x="478.0" y="312.0" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Istanbul</text>
+<rect x="92.0" y="323.0" width="12.0" height="12.0" fill="#2563eb" stroke="none" stroke-width="1" rx="2"/>
+<text x="109.0" y="333.0" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">Stationary (100% valid)</text>
+<rect x="238.0" y="323.0" width="12.0" height="12.0" fill="#0d9488" stroke="none" stroke-width="1" rx="2"/>
+<text x="255.0" y="333.0" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">Moving (92.3-97.8% valid)</text>
+<text x="404.0" y="333.0" font-size="10.2" font-weight="bold" fill="#1e3a5f" text-anchor="start">88/89 windows &gt;= 30 FPS</text>
+<rect x="588.0" y="54.0" width="356.0" height="296.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+<text x="777.0" y="72.0" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">(b) Supplementary G+K &amp; Stress (Runs 7-9)</text>
+<line x1="626.0" y1="295.0" x2="928.0" y2="295.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="299.0" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">0</text>
+<line x1="626.0" y1="255.5" x2="928.0" y2="255.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="259.5" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">10</text>
+<line x1="626.0" y1="216.1" x2="928.0" y2="216.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="220.1" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">20</text>
+<line x1="626.0" y1="176.6" x2="928.0" y2="176.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="180.6" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">30</text>
+<line x1="626.0" y1="137.2" x2="928.0" y2="137.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="141.2" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">40</text>
+<line x1="626.0" y1="97.7" x2="928.0" y2="97.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618.0" y="101.7" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="end">50</text>
+<line x1="626.0" y1="176.6" x2="928.0" y2="176.6" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<line x1="626.0" y1="295.0" x2="928.0" y2="295.0" stroke="#64748b" stroke-width="1.2"/>
+<line x1="626.0" y1="78.0" x2="626.0" y2="295.0" stroke="#64748b" stroke-width="1.2"/>
+<rect x="654.3" y="131.4" width="44.0" height="163.6" fill="#d97706" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="676.3" y1="176.6" x2="676.3" y2="108.8" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="671.3" y1="176.6" x2="681.3" y2="176.6" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="671.3" y1="108.8" x2="681.3" y2="108.8" stroke="#0f172a" stroke-width="1.4"/>
+<text x="676.3" y="102.8" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">41.48</text>
+<text x="676.3" y="312.0" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Tunnel G+K</text>
+<rect x="755.0" y="138.4" width="44.0" height="156.6" fill="#d97706" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="777.0" y1="223.2" x2="777.0" y2="110.4" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="772.0" y1="223.2" x2="782.0" y2="223.2" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="772.0" y1="110.4" x2="782.0" y2="110.4" stroke="#0f172a" stroke-width="1.4"/>
+<text x="777.0" y="104.4" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">39.70</text>
+<text x="777.0" y="312.0" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Istanbul G+K</text>
+<rect x="855.7" y="138.2" width="44.0" height="156.8" fill="#64748b" stroke="none" stroke-width="1" rx="2" fill-opacity="0.90"/>
+<line x1="877.7" y1="239.8" x2="877.7" y2="100.1" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="872.7" y1="239.8" x2="882.7" y2="239.8" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="872.7" y1="100.1" x2="882.7" y2="100.1" stroke="#0f172a" stroke-width="1.4"/>
+<text x="877.7" y="94.1" font-size="10.2" font-weight="bold" fill="#0f172a" text-anchor="middle">39.73</text>
+<text x="877.7" y="312.0" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Stress/Recov.</text>
+<text x="777.0" y="333.0" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">Distinct motions/occlusions (not causal comparison)</text>
+</svg>

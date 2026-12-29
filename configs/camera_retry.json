@@ -1,0 +1,44 @@
+{
+  "camera_name": "retry",
+  "image_width": 1920,
+  "image_height": 1080,
+  "units": "mm",
+  "focus_locked": true,
+  "exposure_locked": false,
+  "calibration_date": "2026-12-25T21:20:19",
+  "calibration_board": {
+    "type": "charuco",
+    "squares_x": 7,
+    "squares_y": 10,
+    "square_length_mm": 25.0,
+    "marker_length_mm": 18.75,
+    "dictionary": "DICT_4X4_50"
+  },
+  "rms_reprojection_error_px": 0.52888,
+  "num_frames_used": 15,
+  "K": [
+    [
+      2273.8565731374124,
+      0.0,
+      969.731876350632
+    ],
+    [
+      0.0,
+      2274.588190666604,
+      593.094086737016
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist_coeffs": [
+    0.2894551512822996,
+    -2.7161607864432167,
+    0.0170174529411098,
+    0.003374166359743671,
+    13.559482328117097
+  ],
+  "camera_device": "Camo"
+}

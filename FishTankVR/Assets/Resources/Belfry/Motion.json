@@ -1,0 +1,63 @@
+{
+  "fps": 30,
+  "durationSeconds": 20,
+  "drives": [
+    {
+      "node": "Cog_01_67T",
+      "teeth": 67,
+      "degreesPerSecond": 12.0
+    },
+    {
+      "node": "Cog_02_19T",
+      "teeth": 19,
+      "degreesPerSecond": -42.3158
+    },
+    {
+      "node": "Cog_03_33T",
+      "teeth": 33,
+      "degreesPerSecond": 24.3636
+    },
+    {
+      "node": "Cog_04_18T",
+      "teeth": 18,
+      "degreesPerSecond": -44.6667
+    },
+    {
+      "node": "Cog_05_27T",
+      "teeth": 27,
+      "degreesPerSecond": 29.7778
+    },
+    {
+      "node": "Cog_06_40T",
+      "teeth": 40,
+      "degreesPerSecond": -20.1
+    },
+    {
+      "node": "Cog_07_51T",
+      "teeth": 51,
+      "degreesPerSecond": -15.0
+    },
+    {
+      "node": "Cog_08_26T",
+      "teeth": 26,
+      "degreesPerSecond": 29.4231
+    },
+    {
+      "node": "Cog_09_44T",
+      "teeth": 44,
+      "degreesPerSecond": -17.3864
+    },
+    {
+      "node": "Cog_10_20T",
+      "teeth": 20,
+      "degreesPerSecond": 38.25
+    }
+  ],
+  "hammer": "HourHammer",
+  "strikeSeconds": [
+    3.8,
+    8.8,
+    13.8,
+    18.8
+  ]
+}

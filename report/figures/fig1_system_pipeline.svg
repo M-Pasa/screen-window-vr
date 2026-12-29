@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="455" viewBox="0 0 960 455" style="background:#ffffff;font-family:'Segoe UI',Arial,sans-serif;">
+  <title>End-to-End Video See-Through AR Pipeline</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="455" fill="#ffffff"/>
+  <text x="480" y="24" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">End-to-End Video See-Through AR Runtime Pipeline</text>
+
+  <!-- Stage background bands -->
+  <rect x="12" y="38" width="164" height="362" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="94" y="57" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">1. ACQUISITION</text>
+
+  <rect x="186" y="38" width="236" height="362" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="304" y="57" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">2. TRACKING &amp; POSE (CPU/OpenCV)</text>
+
+  <rect x="432" y="38" width="164" height="362" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="514" y="57" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">3. STABILIZATION</text>
+
+  <rect x="606" y="38" width="174" height="362" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="693" y="57" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">4. VIRTUAL RENDER (GPU)</text>
+
+  <rect x="790" y="38" width="158" height="362" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="869" y="57" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">5. COMPOSITING</text>
+
+  <!-- Stage 1 Boxes -->
+  <rect x="22" y="72" width="144" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="94" y="92" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Galaxy S25 + Camo</text>
+  <text x="94" y="110" font-size="11" fill="#334155" text-anchor="middle">USB 1920x1080 @ 60 Hz</text>
+  <text x="94" y="127" font-size="11" fill="#334155" text-anchor="middle">Locked manual focus</text>
+
+  <rect x="22" y="164" width="144" height="86" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="94" y="184" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">TrackingPreview</text>
+  <text x="94" y="202" font-size="11" fill="#334155" text-anchor="middle">WebCamTexture read</text>
+  <text x="94" y="218" font-size="11" fill="#334155" text-anchor="middle">Flip/rotate -> top-down</text>
+  <text x="94" y="234" font-size="11" fill="#334155" text-anchor="middle">RGBA Mat + 32x32 RGB sig.</text>
+
+  <rect x="22" y="280" width="144" height="76" rx="6" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="94" y="302" font-size="12" font-weight="bold" fill="#115e59" text-anchor="middle">Display 1 Target</text>
+  <text x="94" y="320" font-size="11" fill="#334155" text-anchor="middle">Monitor (476x269 mm)</text>
+  <text x="94" y="337" font-size="11" fill="#334155" text-anchor="middle">or Laptop (346x195 mm)</text>
+
+  <!-- Stage 2 Boxes -->
+  <rect x="196" y="72" width="216" height="122" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="304" y="92" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">WindowPoseTracker (Primary)</text>
+  <text x="304" y="110" font-size="11" fill="#334155" text-anchor="middle">1/2-scale (960x540) ArUco DICT_4X4_50</text>
+  <text x="304" y="126" font-size="11" fill="#334155" text-anchor="middle">+ full-res CornerSubPix (5x5)</text>
+  <text x="304" y="142" font-size="11" fill="#334155" text-anchor="middle">IPPE / SQPNP + Iterative PnP</text>
+  <text x="304" y="158" font-size="11" fill="#334155" text-anchor="middle">1-/2-marker drop + continuity gate</text>
+  <text x="304" y="177" font-size="11.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle">E_W = -R^T t, R, corners q0..q3</text>
+
+  <rect x="196" y="210" width="216" height="96" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="304" y="230" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle">MarkerlessScreenTracker (Exp.)</text>
+  <text x="304" y="247" font-size="10.8" fill="#334155" text-anchor="middle">1/4-res HSV green mask + hull quad</text>
+  <text x="304" y="263" font-size="10.8" fill="#334155" text-anchor="middle">48-station subpixel edge search</text>
+  <text x="304" y="279" font-size="10.8" fill="#334155" text-anchor="middle">2-pt RANSAC + TLS 4-line intersect</text>
+  <text x="304" y="295" font-size="10.8" fill="#334155" text-anchor="middle">Requires all 4 edges -> IPPE PnP</text>
+
+  <rect x="196" y="320" width="216" height="60" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="304" y="340" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Validation &amp; Fallback Gate</text>
+  <text x="304" y="357" font-size="10.8" fill="#334155" text-anchor="middle">e_z &gt; near, RMS &lt;= 4 px, speed gate</text>
+  <text x="304" y="372" font-size="10.8" fill="#991b1b" text-anchor="middle">Invalid -> clean camera-only frame</text>
+
+  <!-- Stage 3 Boxes -->
+  <rect x="442" y="88" width="144" height="98" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="514" y="109" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">EyeFilter (One Euro)</text>
+  <text x="514" y="127" font-size="10.8" fill="#334155" text-anchor="middle">f_min = 1.2 Hz, beta = 0.008</text>
+  <text x="514" y="143" font-size="10.8" fill="#334155" text-anchor="middle">Resets after &gt;= 0.4 s loss</text>
+  <text x="514" y="160" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Outputs E_filt (F toggle)</text>
+  <text x="514" y="176" font-size="10.5" fill="#475569" text-anchor="middle">Smooths virtual viewpoint</text>
+
+  <rect x="442" y="218" width="144" height="82" rx="6" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="514" y="239" font-size="12" font-weight="bold" fill="#115e59" text-anchor="middle">ScreenHomography</text>
+  <text x="514" y="257" font-size="10.8" fill="#334155" text-anchor="middle">Uses RAW corners q0..q3</text>
+  <text x="514" y="273" font-size="10.8" fill="#334155" text-anchor="middle">(unfiltered, zero bezel lag)</text>
+  <text x="514" y="290" font-size="10.8" font-weight="bold" fill="#0f766e" text-anchor="middle">3x3 matrix _CameraToTunnel</text>
+
+  <rect x="442" y="320" width="144" height="60" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="514" y="342" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">VirtualWorldClock</text>
+  <text x="514" y="360" font-size="10.8" fill="#475569" text-anchor="middle">1/2/3 switch, Space pause</text>
+
+  <!-- Stage 4 Boxes -->
+  <rect x="616" y="74" width="154" height="114" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="693" y="94" font-size="12" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Off-Axis Camera</text>
+  <text x="693" y="112" font-size="10.8" fill="#334155" text-anchor="middle">OffAxisProjection.Build</text>
+  <text x="693" y="128" font-size="10.8" fill="#334155" text-anchor="middle">n=10 mm, f=8000 mm</text>
+  <text x="693" y="144" font-size="10.8" fill="#334155" text-anchor="middle">Tunnel (960x540) or</text>
+  <text x="693" y="160" font-size="10.8" fill="#334155" text-anchor="middle">Tower/Istanbul (1920w)</text>
+  <text x="693" y="177" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">-> _TunnelTex</text>
+
+  <rect x="616" y="204" width="154" height="102" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="693" y="224" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle">Foreground Camera (G)</text>
+  <text x="693" y="242" font-size="10.8" fill="#334155" text-anchor="middle">FullCameraProjection (K, R)</text>
+  <text x="693" y="258" font-size="10.8" fill="#334155" text-anchor="middle">+100 mm block / tea shelf</text>
+  <text x="693" y="274" font-size="10.8" fill="#334155" text-anchor="middle">Hidden if e_z &lt;= near limit</text>
+  <text x="693" y="292" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">-> _ForegroundTex</text>
+
+  <rect x="616" y="320" width="154" height="60" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="693" y="342" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">Same-Frame Pairing</text>
+  <text x="693" y="360" font-size="10.8" fill="#475569" text-anchor="middle">FrameId binds pose + GPU</text>
+
+  <!-- Stage 5 Boxes -->
+  <rect x="800" y="76" width="138" height="212" rx="6" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="869" y="96" font-size="11.8" font-weight="bold" fill="#115e59" text-anchor="middle">WindowComposite</text>
+  <text x="869" y="112" font-size="11" font-weight="bold" fill="#115e59" text-anchor="middle">Shader (Single Blit)</text>
+  <text x="869" y="132" font-size="10.4" font-weight="bold" fill="#334155" text-anchor="middle">Shader execution:</text>
+  <text x="869" y="149" font-size="10.4" fill="#334155" text-anchor="middle">1. Camera base (_MainTex)</text>
+  <text x="869" y="166" font-size="10.4" fill="#334155" text-anchor="middle">2. Warp + key (_TunnelTex)</text>
+  <text x="869" y="182" font-size="10.4" fill="#334155" text-anchor="middle">   + green marker boxes</text>
+  <text x="869" y="199" font-size="10.4" fill="#334155" text-anchor="middle">3. Blend FG over bezel</text>
+  <text x="869" y="214" font-size="10.4" fill="#334155" text-anchor="middle">   (_ForegroundTex alpha)</text>
+  <line x1="810" y1="226" x2="928" y2="226" stroke="#99f6e4" stroke-width="1"/>
+  <text x="869" y="242" font-size="10.2" font-weight="bold" fill="#0f766e" text-anchor="middle">Keyed depth (back->front):</text>
+  <text x="869" y="258" font-size="10.2" fill="#0f766e" text-anchor="middle">Virtual BG -> Real hand</text>
+  <text x="869" y="274" font-size="10.2" fill="#0f766e" text-anchor="middle">-> Virtual FG (fixed order)</text>
+
+  <rect x="800" y="306" width="138" height="74" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="869" y="328" font-size="11.8" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Display 2 Output</text>
+  <text x="869" y="346" font-size="10.6" fill="#334155" text-anchor="middle">Composited AR view</text>
+  <text x="869" y="363" font-size="10.6" fill="#334155" text-anchor="middle">+ CSV metrics logs</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="94" y1="144" x2="94" y2="162" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="94" y1="280" x2="94" y2="252" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+
+  <!-- Acquisition to Tracking -->
+  <path d="M 166 192 L 180 192 L 180 130 L 194 130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 166 214 L 180 214 L 180 256 L 194 256" fill="none" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- Clean camera frame straight to compositor (bottom bypass) -->
+  <path d="M 166 234 L 176 234 L 176 416 L 869 416 L 869 290" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="235" y="423" width="510" height="22" rx="4" fill="#f8fafc"/>
+  <text x="490" y="438" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="bold">Clean RGBA Camera Frame (_MainTex) — zero GPU readback; shown alone on tracking loss</text>
+
+  <!-- Tracking to Validation / Stabilization -->
+  <path d="M 412 132 L 440 132" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 412 160 L 424 160 L 424 256 L 440 256" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <path d="M 412 256 L 424 256" fill="none" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- Stabilization to Render -->
+  <path d="M 586 132 L 614 132" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 586 152 L 598 152 L 598 248 L 614 248" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+
+  <!-- Homography to Compositor (around render) -->
+  <path d="M 586 274 L 598 274 L 598 390 L 784 390 L 784 180 L 798 180" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- Render to Compositor -->
+  <path d="M 770 132 L 798 132" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 770 248 L 798 248" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+  <!-- Compositor to Display 2 -->
+  <line x1="869" y1="288" x2="869" y2="304" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

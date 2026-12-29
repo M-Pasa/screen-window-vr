@@ -1,0 +1,142 @@
+{
+  "monitor_name": "laptop_boe0cfd_digital",
+  "units": "mm",
+  "frame_convention": "W origin is the central virtual window center. Positive x is right, positive y is up, and positive z is toward the camera.",
+  "display_hardware": {
+    "panel_id": "BOE0CFD",
+    "native_resolution_px": [
+      1920,
+      1080
+    ],
+    "edid_active_mm": [
+      344.0,
+      194.0
+    ],
+    "measured_active_mm": [
+      346.0,
+      195.0
+    ],
+    "windows_scaling_percent": 125,
+    "marker_px": 120,
+    "quiet_px": 20,
+    "margin_px": 10,
+    "virtual_window_rect_px": [
+      170,
+      170,
+      1750,
+      910
+    ]
+  },
+  "screen_width_mm": 284.7292,
+  "screen_height_mm": 133.6111,
+  "screen_corners_W_mm": {
+    "top_left": [
+      -142.3646,
+      66.8055,
+      0.0
+    ],
+    "top_right": [
+      142.3646,
+      66.8055,
+      0.0
+    ],
+    "bottom_right": [
+      142.3646,
+      -66.8055,
+      0.0
+    ],
+    "bottom_left": [
+      -142.3646,
+      -66.8055,
+      0.0
+    ]
+  },
+  "tracker": {
+    "mode": "aruco_bezel",
+    "dictionary": "DICT_4X4_50",
+    "marker_size_mm": 21.6458,
+    "comment": "Digitally displayed coplanar markers (z = 0 mm) on BOE0CFD 1920x1080 panel.",
+    "markers": [
+      {
+        "id": 0,
+        "label": "top_left_digital",
+        "center_W_mm": [
+          -156.7812,
+          81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 1,
+        "label": "top_center_digital",
+        "center_W_mm": [
+          0.0,
+          81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 2,
+        "label": "top_right_digital",
+        "center_W_mm": [
+          156.7812,
+          81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 3,
+        "label": "right_mid_digital",
+        "center_W_mm": [
+          156.7812,
+          0.0,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 4,
+        "label": "bottom_right_digital",
+        "center_W_mm": [
+          156.7812,
+          -81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 5,
+        "label": "bottom_center_digital",
+        "center_W_mm": [
+          0.0,
+          -81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 6,
+        "label": "bottom_left_digital",
+        "center_W_mm": [
+          -156.7812,
+          -81.25,
+          0.0
+        ],
+        "size_mm": 21.6458
+      },
+      {
+        "id": 7,
+        "label": "left_mid_digital",
+        "center_W_mm": [
+          -156.7812,
+          0.0,
+          0.0
+        ],
+        "size_mm": 21.6458
+      }
+    ]
+  }
+}

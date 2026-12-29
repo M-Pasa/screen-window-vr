@@ -1,0 +1,14 @@
+{
+    "name": "FishTank.Configuration.Tests",
+    "references": [
+        "FishTank.Configuration",
+        "FishTank.Tracking",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll", "OpenCvSharp.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

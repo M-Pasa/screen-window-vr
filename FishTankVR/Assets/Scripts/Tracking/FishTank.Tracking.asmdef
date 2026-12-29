@@ -1,0 +1,4 @@
+{
+    "name": "FishTank.Tracking",
+    "references": ["FishTank.Configuration", "Unity.InputSystem"]
+}
